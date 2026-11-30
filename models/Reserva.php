@@ -1081,16 +1081,16 @@ class Reserva extends Model
         $comision_soles = $this->comision_soles;
         if($this->TieneCotizacion){ //nueva version de comisiones (suma de comisiones de actividades y hoteles)
             $total = $this->cotizacion['paquete']['precio'];
-            $total4 = $this->cotizacion['paquete']['precio4'];
+            $total4 = isset($this->cotizacion['paquete']['precio4']) ? $this->cotizacion['paquete']['precio4'] : 0;
             if(array_key_exists('adicionales', $this->cotizacion))
             foreach($this->cotizacion['adicionales'] as $adicional){
                 $total += $adicional['precio'];
-                $total4 += $adicional['precio4'];
+                $total4 += isset($adicional['precio4']) ? $adicional['precio4'] : 0;
             }
             if(array_key_exists('ajustes', $this->cotizacion))
             foreach($this->cotizacion['ajustes'] as $ajuste){
                 $total += $ajuste['precio'];
-                $total4 += $ajuste['precio4'];
+                $total4 += isset($ajuste['precio4']) ? $adicional['precio4'] : 0;
             }
 
             if($this->user->role_id == 9 && strtotime($this->created_at) >= strtotime('2026-09-15')){ //Rol: Comercial+
