@@ -3,17 +3,6 @@ fields:
         label: Nombre
         span: left
         type: text    
-    resumen:
-        label: Resumen
-        size: ''
-        span: right
-        type: textarea
-    users:
-        label: Colaboradores
-        nameFrom: fullname
-        descriptionFrom: description
-        span: left
-        type: relation
     contenido:
         label: Contenido
         prompt: 'Añadir Unidad'
@@ -39,7 +28,7 @@ fields:
                                 span: full
                                 type: text
                             video:
-                                label: 'Video URL'
+                                label: 'Video URI (Codigo de Youtube)'
                                 span: auto
                                 type: text
                             duracion:
@@ -48,9 +37,9 @@ fields:
                                 type: text
                             resumen:
                                 label: Resumen
-                                size: ''
+                                size: small
                                 span: full
-                                type: textarea
+                                type: richeditor
                             recursos:
                                 label: Recursos
                                 nameFrom: nombre
@@ -65,8 +54,10 @@ fields:
                                             cssClass: col-md-3
                                             type: dropdown
                                             options:
-                                                download: Download
-                                                link: Link
+                                                download: CTA - Download
+                                                link: CTA - Link
+                                                rdownload: Recurso - Download
+                                                rlink: Recurso - Link
                                         titulo:
                                             label: Titulo
                                             span: storm
@@ -90,3 +81,37 @@ fields:
                                                 action: show
                                                 field: tipo
                                                 condition: value[download]
+                                        rurl:
+                                            label: URL
+                                            span: storm
+                                            cssClass: col-md-12
+                                            type: text
+                                            trigger:
+                                                action: show
+                                                field: tipo
+                                                condition: value[rlink]
+                                        rdocumento:
+                                            label: Download
+                                            span: storm
+                                            cssClass: col-md-12
+                                            type: mediafinder
+                                            trigger:
+                                                action: show
+                                                field: tipo
+                                                condition: value[rdownload]
+                            completado:
+                                label: Completado
+                                span: auto
+                                type: checkbox
+    resumen:
+        label: Resumen
+        size: small
+        span: left
+        type: textarea
+    users:
+        label: Colaboradores
+        nameFrom: fullname
+        descriptionFrom: description
+        span: left
+        type: relation
+    

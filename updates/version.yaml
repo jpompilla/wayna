@@ -69,3 +69,9 @@
 1.0.24:
     - 'Created table soroche_wayna_vuelos'
     - builder_table_create_soroche_wayna_vuelos.php
+1.0.25:
+    - 'Add calificacion to backend user'
+    - migration1025.php
+1.0.26:
+    - 'Add y fill column fecha_reserva y comision_soles on soroche_wayna_reservas'
+    - migration1026.php

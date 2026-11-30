@@ -868,7 +868,9 @@ class Reserva extends Model
         $cotizacion['paquete']['nombre'] = $this->paquete;
         $cotizacion['paquete']['nro_paxs'] = $this->nro_paxs;
         $cotizacion['paquete']['pu'] = 0;
+        $cotizacion['paquete']['pu4'] = 0;
         $cotizacion['paquete']['precio'] = 0;
+        $cotizacion['paquete']['precio4'] = 0;
         $cotizacion['paquete']['ru'] = 0;
         $cotizacion['paquete']['reserva'] = 0;
         $cotizacion['paquete']['cmu'] = 0;
@@ -883,7 +885,9 @@ class Reserva extends Model
         $cotizacion['comision']['comision'] = 0;
 
         $cotizacion['ajuste']['pu'] = 0;
+        $cotizacion['ajuste']['pu4'] = 0;
         $cotizacion['ajuste']['precio'] = 0;
+        $cotizacion['ajuste']['precio4'] = 0;
         $cotizacion['ajuste']['ru'] = 0;
         $cotizacion['ajuste']['reserva'] = 0;
         $cotizacion['ajuste']['cmu'] = 0;
@@ -897,6 +901,7 @@ class Reserva extends Model
                 $cotizacion['items'][$i]['dia'] = $item['dia'];
                 $cotizacion['items'][$i]['fecha'] = $item['fecha'];
                 $cotizacion['items'][$i]['pu'] = 0;
+                $cotizacion['items'][$i]['pu4'] = 0;
                 $cotizacion['items'][$i]['precio'] = 0;
                 $cotizacion['items'][$i]['ru'] = 0;
                 $cotizacion['items'][$i]['reserva'] = 0;
@@ -907,8 +912,10 @@ class Reserva extends Model
                 $cotizacion['items'][$i]['servicios'][0]['nombre'] = $tour->nombre;
                 $cotizacion['items'][$i]['servicios'][0]['nro_paxs'] = $this->nro_paxs;
                 $cotizacion['items'][$i]['pu'] += $cotizacion['items'][$i]['servicios'][0]['pu'] = $tour->precios[0][$this->n10];
+                $cotizacion['items'][$i]['pu4'] += $tour->precios[0][4];
                 $cotizacion['items'][$i]['servicios'][0]['precio'] = $tour->precios[0][$this->n10] * $this->nro_paxs;
                 $cotizacion['paquete']['pu'] += $tour->precios[0][$this->n10];
+                $cotizacion['paquete']['pu4'] += $tour->precios[0][4];
 
                 $cotizacion['items'][$i]['ru'] += $cotizacion['items'][$i]['servicios'][0]['ru'] = $tour->params[0]['adelanto'];
                 $cotizacion['items'][$i]['servicios'][0]['reserva'] = $tour->params[0]['adelanto'] * $this->nro_paxs;
@@ -926,8 +933,10 @@ class Reserva extends Model
                     $cotizacion['items'][$i]['servicios'][1]['nombre'] = $hotel->nombre;
                     $cotizacion['items'][$i]['servicios'][1]['nro_paxs'] = $this->nro_paxs;
                     $cotizacion['items'][$i]['pu'] += $cotizacion['items'][$i]['servicios'][1]['pu'] = $hotel->precios[0][$this->n10];
+                    $cotizacion['items'][$i]['pu4'] += $hotel->precios[0][4];
                     $cotizacion['items'][$i]['servicios'][1]['precio'] = $hotel->precios[0][$this->n10] * $this->nro_paxs;
                     $cotizacion['paquete']['pu'] += $hotel->precios[0][$this->n10];
+                    $cotizacion['paquete']['pu4'] += $hotel->precios[0][4];
 
                     $cotizacion['items'][$i]['ru'] += $cotizacion['items'][$i]['servicios'][1]['ru'] = $hotel->params[0]['adelanto'];
                     $cotizacion['items'][$i]['servicios'][1]['reserva'] = $hotel->params[0]['adelanto'] * $this->nro_paxs;
@@ -941,8 +950,7 @@ class Reserva extends Model
                 }
 
                 $cotizacion['paquete']['precio'] += $cotizacion['items'][$i]['precio'] = $cotizacion['items'][$i]['pu'] * $this->nro_paxs;
-                //$cotizacion['paquete']['reserva'] = $cotizacion['adelanto']['reserva'] += $cotizacion['items'][$i]['reserva'] = $cotizacion['items'][$i]['ru'] * $this->nro_paxs;
-                //$cotizacion['paquete']['comision'] = $cotizacion['comision']['comision'] += $cotizacion['items'][$i]['comision'] = $cotizacion['items'][$i]['cmu'] * $this->nro_paxs;
+                $cotizacion['paquete']['precio4'] += $cotizacion['items'][$i]['pu4'] * $this->nro_paxs;
                 $cotizacion['paquete']['reserva'] += $cotizacion['items'][$i]['reserva'] = $cotizacion['items'][$i]['ru'] * $this->nro_paxs;
                 $cotizacion['paquete']['comision'] += $cotizacion['items'][$i]['comision'] = $cotizacion['items'][$i]['cmu'] * $this->nro_paxs;
 
@@ -959,6 +967,7 @@ class Reserva extends Model
                 $cotizacion['adicionales'][$i]['nro_paxs'] = $item['nro_paxs'];                
                 $cotizacion['adicionales'][$i]['pu'] = $actividad->precios[0][$n10];
                 $cotizacion['adicionales'][$i]['precio'] = $cotizacion['adicionales'][$i]['pu'] * $item['nro_paxs'];
+                $cotizacion['adicionales'][$i]['precio4'] = $actividad->precios[0][4] * $item['nro_paxs'];
                 $cotizacion['adicionales'][$i]['ru'] = $actividad->params[0]['adelanto'];
                 $cotizacion['adicionales'][$i]['reserva'] = $cotizacion['adicionales'][$i]['ru'] * $item['nro_paxs'];
                 $cotizacion['adicionales'][$i]['cmu'] = $actividad->params[0]['comision'];
@@ -980,6 +989,7 @@ class Reserva extends Model
                 $cotizacion['ajustes'][$i]['nro_paxs'] = $item['cantidad'];      
                 $cotizacion['ajustes'][$i]['pu'] = $ajuste->precios[0][$n10] * $item['monto'];
                 $cotizacion['ajustes'][$i]['precio'] = $ajuste->precios[0][$n10] * $item['monto'] * $item['cantidad'];
+                $cotizacion['ajustes'][$i]['precio4'] = $ajuste->precios[0][4] * $item['monto'] * $item['cantidad'];                
                 $cotizacion['ajustes'][$i]['ru'] = $ajuste->params[0]['adelanto'] * $item['monto'];
                 $cotizacion['ajustes'][$i]['reserva'] = $ajuste->params[0]['adelanto'] * $item['monto'] * $item['cantidad'];
                 $cotizacion['ajustes'][$i]['cmu'] = $ajuste->params[0]['comision'] * $item['monto'];
@@ -987,6 +997,7 @@ class Reserva extends Model
 
                 $cotizacion['ajuste']['pu'] += $ajuste->precios[0][$n10] * $item['monto'];
                 $cotizacion['ajuste']['precio'] += $ajuste->precios[0][$n10] * $item['monto'] * $item['cantidad'];
+                $cotizacion['ajuste']['precio4'] += $ajuste->precios[0][4] * $item['monto'] * $item['cantidad'];
                 $cotizacion['ajuste']['ru'] += $ajuste->params[0]['adelanto'] * $item['monto'];
                 $cotizacion['ajuste']['reserva'] += $ajuste->params[0]['adelanto'] * $item['monto'] * $item['cantidad'];
                 $cotizacion['ajuste']['cmu'] += $ajuste->params[0]['comision'] * $item['monto'];
@@ -1006,6 +1017,7 @@ class Reserva extends Model
         //Artificio: para mostrar el precio total del paquete para compatibilidad con al version anterior
         $precios = [[0 => 'TOTAL', 1 => 0, 2 => 0, 3 => 0, 4 => 0, 5 => 0, 6 => 0, 7 => 0, 8 => 0, 9 => 0, 10 => 0]];
         $precios[0][$this->n10] = $cotizacion['paquete']['pu'];
+        $precios[0][4] = $cotizacion['paquete']['pu4'];
         $this->precios = $precios;
 
         $params = $this->params;
@@ -1063,27 +1075,52 @@ class Reserva extends Model
     }
     
     private function calcularTotales(){
-        $pagos = 0;
-        if($this->TieneCotizacion){
+        $total = 0;
+        $total4 = 0;
+        $comision = $this->comision;
+        $comision_soles = $this->comision_soles;
+        if($this->TieneCotizacion){ //nueva version de comisiones (suma de comisiones de actividades y hoteles)
             $total = $this->cotizacion['paquete']['precio'];
+            $total4 = $this->cotizacion['paquete']['precio4'];
             if(array_key_exists('adicionales', $this->cotizacion))
-            foreach($this->cotizacion['adicionales'] as $adicional)
+            foreach($this->cotizacion['adicionales'] as $adicional){
                 $total += $adicional['precio'];
+                $total4 += $adicional['precio4'];
+            }
             if(array_key_exists('ajustes', $this->cotizacion))
-            foreach($this->cotizacion['ajustes'] as $ajuste)
+            foreach($this->cotizacion['ajustes'] as $ajuste){
                 $total += $ajuste['precio'];
+                $total4 += $ajuste['precio4'];
+            }
+
+            if($this->user->role_id == 9 && strtotime($this->created_at) >= strtotime('2026-09-15')){ //Rol: Comercial+
+                $comision = $this->cotizacion['comision']['comision'] * 0.2;
+                $comision_soles = $comision * 3.35;
+            } elseif($this->user->role_id == 3 && strtotime($this->created_at) >= strtotime('2026-11-01')){ //Rol: Embajadores+
+                if($this->estado == 'Cotizacion' && count($this->pagos) == 0)
+                    $comision = $total4 * $this->user->calificacion['porcentaje'] / 100;
+            }
+            else
+                $comision = $this->cotizacion['comision']['comision'];
         }
-        if(!$this->TieneCotizacion){
+        if(!$this->TieneCotizacion){ //version de comisiones anterior (Al ojo)
             $total = $this->precioTotal($this->nro_paxs > 10 ? 10 : $this->nro_paxs) * $this->nro_paxs;
+            $comision = $this->params[0]['comision'] * $this->nro_paxs;
         }
-        $comision = $this->params[0]['comision'] * $this->nro_paxs; // pasar a los 2 escenarios
+
+        $pagos = 0;
+        $fecha_reserva = null;
         foreach($this->pagos as $pago){
             $pagos += $pago->monto;
+            if(is_null($fecha_reserva) || $pago->operacion_fecha < $fecha_reserva)
+                $fecha_reserva = $pago->operacion_fecha;
         }
         
+        $this->fecha_reserva = $fecha_reserva;
         $this->total = $total;
         $this->totalpagos = $pagos;
         $this->comision = $comision;
+        $this->comision_soles = $comision_soles;
     }
 
     private function getFechaFin(){

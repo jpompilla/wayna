@@ -24,9 +24,9 @@
 				<h1 class="lesson-title"><?= $formModel->contenido[$unidad]['actividades'][$actividad]['titulo'] ?></h1>
 				<div class="lesson-meta">
 					<div class="lesson-text">
-						<p class="lesson-description">
+						<div class="lesson-description">
 							<?= $formModel->contenido[$unidad]['actividades'][$actividad]['resumen'] ?>
-						</p>
+						</div>
 						<div class="button-group">
 							<?php if(count($formModel->contenido[$unidad]['actividades'][$actividad]['recursos']) > 0): ?>
 								<?php 
@@ -36,32 +36,51 @@
 								elseif($tipoRecurso == 'download')
 									$url = "/storage/app/media/".$formModel->contenido[$unidad]['actividades'][$actividad]['recursos'][0]['documento'];
 								?>
-							<a target="_blank" class="btn btn-primary" href="<?= $url ?>">
-								<span class="material-symbols-outlined" style="margin-right: 8px; font-size: 1.2rem;"><?= $formModel->contenido[$unidad]['actividades'][$actividad]['recursos'][0]['tipo'] ?></span>
-								<?= $formModel->contenido[$unidad]['actividades'][$actividad]['recursos'][0]['titulo'] ?>
-							</a>	
+							<?php if(isset($url)): ?>
+								<a target="_blank" class="btn btn-primary" href="<?= $url ?>">
+									<span class="material-symbols-outlined" style="margin-right: 8px; font-size: 1.2rem;"><?= $formModel->contenido[$unidad]['actividades'][$actividad]['recursos'][0]['tipo'] ?></span>
+									<?= $formModel->contenido[$unidad]['actividades'][$actividad]['recursos'][0]['titulo'] ?>
+								</a>	
 							<?php endif ?>
-							<button class="btn btn-outline">
-								Marcar como completado
-							</button>
+							<?php endif ?>
+							<div id="completado">
+							<?php if($formModel->contenido[$unidad]['actividades'][$actividad]['completado']): ?>
+								<button class="btn btn-outline" disabled style="color: #059669; border-color: #059669;">
+									<span class="material-symbols-outlined" 
+										style="color: #059669; font-size: 1.4rem; margin-right:10px;">verified</span> 
+										Completado
+								</button>	
+							<?php else: ?>
+								<button 
+									type="button"
+									data-request="onMarcarCompletado"
+									data-request-data="aula_id: <?= $formModel->id ?>, unidad: <?= $unidad ?>, actividad: <?= $actividad ?>"
+									data-attach-loading
+									data-request-update="boton_completado: '#completado', barra_progreso: '#progreso'"
+									class="btn btn-outline">
+									Marcar como completado
+								</button>	
+							<?php endif ?>
+							</div>
+							
 						</div>
 					</div>
 					<!-- Resources Sidebar (under video in mobile, side in wide column) -->
 					<div class="resource-card">
 						<h3>Recursos de la sesión</h3>
-						<?php if(count($formModel->contenido[$unidad]['actividades'][$actividad]['recursos']) > 1): ?>
+						<?php if(count($formModel->contenido[$unidad]['actividades'][$actividad]['recursos']) > 0): ?>
 						<div class="resource-list">
 							<?php foreach($formModel->contenido[$unidad]['actividades'][$actividad]['recursos'] as $i => $recurso ): ?>
-							<?php if($i == 0) continue; ?>
-							<?php 
+							<?php 								
 								$tipoRecurso = $recurso['tipo'];
-								if($tipoRecurso == 'link')
-									$url = $recurso['url'];
-								elseif($tipoRecurso == 'download')
-									$url = "/storage/app/media/".$recurso['documento'];
+								if(!str_starts_with($tipoRecurso, 'r')) continue;
+								if($tipoRecurso == 'rlink')
+									$url = $recurso['rurl'];
+								elseif($tipoRecurso == 'rdownload')
+									$url = "/storage/app/media/".$recurso['rdocumento'];
 							?>
 							<a target="_blank" class="resource-item" href="<?= $url ?>">
-								<span class="material-symbols-outlined icon"><?= $recurso['tipo'] ?></span>
+								<span class="material-symbols-outlined icon"><?= substr($recurso['tipo'], 1); ?></span>
 								<span><?= $recurso['titulo'] ?></span>
 							</a>
 							<?php endforeach ?>
@@ -76,18 +95,22 @@
 	</main>
 	<!-- Sidebar Navigation (Course Content) -->
 	<aside class="sidebar">
-		<div class="course-progress-header">
+		<div id="progreso" class="course-progress-header">
 			<div class="progress-meta">
 				<div class="course-icon">
 					<span class="material-symbols-outlined">map</span>
 				</div>
 				<div>
 					<h4 style="font-weight: 700;">Contenido del Curso</h4>
-					<small style="color: var(--text-muted);">Progreso: 15% completado</small>
+					<small style="color: var(--text-muted);">Progreso: <?= $formModel->progreso ?>% completado</small>
 				</div>
 			</div>
 			<div class="progress-bar-container">
-				<div class="progress-bar-fill"></div>
+				<?php if($formModel->progreso == 100): ?>
+				<div class="progress-bar-fill" style="width:<?= $formModel->progreso ?>%; background:#059669;"></div>
+				<?php else: ?>
+				<div class="progress-bar-fill" style="width:<?= $formModel->progreso ?>%"></div>	
+				<?php endif ?>
 			</div>
 		</div>
 		<!-- Course Syllabus Units -->
@@ -107,96 +130,17 @@
 					</div>
 					<?php if($u==$unidad && $i==$actividad): ?>
 					<span class="badge-viewing">Viendo</span>	
+					<?php elseif($activity['completado']): ?>
+					<span class="material-symbols-outlined filled"
+						style="color: #009fbd; font-size: 1.4rem;">verified</span>
 					<?php else: ?>
 					<span style="font-weight: 700; font-size: 0.9rem;"><?= $activity['duracion']?></span>
 					<?php endif ?>
 				</a>
 				<?php endforeach ?>
-				<!--a class="activity-item active" href="#">
-					<div class="activity-label">
-						<span class="material-symbols-outlined">play_circle</span>
-						<span style="font-weight: 700;">1. Primera actividad</span>
-					</div>
-					<span class="badge-viewing">Viendo</span>
-				</a>
-				<a class="activity-item" href="#">
-					<div class="activity-label">
-						<span class="material-symbols-outlined">play_circle</span>
-						<span style="font-weight: 600;">2. Segunda Actividad</span>
-					</div>
-					<span style="font-weight: 700; font-size: 0.9rem;">15:30</span>
-				</a>
-				<a class="activity-item" href="#">
-					<div class="activity-label">
-						<span class="material-symbols-outlined">menu_book</span>
-						<span style="font-weight: 600;">3. Lectura Complementaria</span>
-					</div>
-					<span class="material-symbols-outlined filled"
-						style="color: #009fbd; font-size: 1.4rem;">verified</span>
-				</a-->
 			</div>
 		</div>
         <?php endforeach ?>	
-		<!--div class="unit-section">
-			<div class="unit-header">
-				<span>Unidad 1: Introducción</span>
-				<span class="material-symbols-outlined">expand_less</span>
-			</div>
-			<div class="activity-list">
-				<a class="activity-item active" href="#">
-					<div class="activity-label">
-						<span class="material-symbols-outlined">play_circle</span>
-						<span style="font-weight: 700;">1. Primera actividad</span>
-					</div>
-					<span class="badge-viewing">Viendo</span>
-				</a>
-				<a class="activity-item" href="#">
-					<div class="activity-label">
-						<span class="material-symbols-outlined">play_circle</span>
-						<span style="font-weight: 600;">2. Segunda Actividad</span>
-					</div>
-					<span style="font-weight: 700; font-size: 0.9rem;">15:30</span>
-				</a>
-				<a class="activity-item" href="#">
-					<div class="activity-label">
-						<span class="material-symbols-outlined">menu_book</span>
-						<span style="font-weight: 600;">3. Lectura Complementaria</span>
-					</div>
-					<span class="material-symbols-outlined filled"
-						style="color: #009fbd; font-size: 1.4rem;">verified</span>
-				</a>
-			</div>
-		</div
-		<div class="unit-section" style="opacity: 0.5;">
-			<div class="unit-header">
-				<span>Unidad 2: Metodología</span>
-				<span class="material-symbols-outlined">expand_more</span>
-			</div>
-			<div class="activity-list" style="display: none;">
-				<a class="activity-item" href="#">
-					<div class="activity-label">
-						<span class="material-symbols-outlined">play_circle</span>
-						<span style="font-weight: 700;">1. Primera actividad</span>
-					</div>
-					<span class="badge-viewing">Viendo</span>
-				</a>
-				<a class="activity-item" href="#">
-					<div class="activity-label">
-						<span class="material-symbols-outlined">play_circle</span>
-						<span style="font-weight: 600;">2. Segunda Actividad</span>
-					</div>
-					<span style="font-weight: 700; font-size: 0.9rem;">15:30</span>
-				</a>
-				<a class="activity-item" href="#">
-					<div class="activity-label">
-						<span class="material-symbols-outlined">menu_book</span>
-						<span style="font-weight: 600;">3. Lectura Complementaria</span>
-					</div>
-					<span class="material-symbols-outlined filled"
-						style="color: #009fbd; font-size: 1.4rem;">verified</span>
-				</a>
-			</div>
-		</div-->
 		<a href="<?= Backend::url('soroche/wayna/entrenamientos') ?>" class="btn btn-back">
 			<span class="material-symbols-outlined" style="margin-right: 8px;">arrow_back</span>
 			Volver a la lista
@@ -320,7 +264,9 @@
 		margin-bottom: 2.5rem;
 		max-width: 800px;
 	}
-
+	.lesson-description ul{
+		padding-left: 3.5rem;
+	}
 	.lesson-meta {
 		display: grid;
 		grid-template-columns: 2fr 1fr;
@@ -436,7 +382,7 @@
 	}
 
 	.progress-bar-fill {
-		background: #009fbd;
+		background: #FF5733;
 		height: 100%;
 		border-radius: 3px;
 		width: 15%;

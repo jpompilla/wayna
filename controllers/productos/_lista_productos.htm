@@ -1,0 +1,88 @@
+<?php foreach($records as $r => $record): ?>
+    <article class="package-card" data-purpose="package-item">
+        <div class="card-media">
+            <img alt="Machu Picchu y Ruta Andina" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_ynnyqBdNUDAgI2_V56hY0_AnDrd_DHHj8g-jmNNwzkC6qSzQOkU_ebwtwBe0amigizDIklncfYDaSzWmUEGeBPdaVAuJ9bhcjZ51b1MA9jxza1r5R-JaJPb5bW9xXW7lQ4rP0KpTaTgVAkKIhT6OzoVFEYlenv79poCWyy4T17Hx4brteW1Bct37qO06aw3OLoq5a1QRZC9a4PdFg-htNa1RcLLd8jbNyOIFZrw">
+            <div class="media-overlay"></div>
+                <div class="badge-top-left">
+                    <span class="tag-code">COD: #P<?= sprintf('%04d', $record->id) ?></span>
+                    <?php if(in_array($record->dias, [7,10,12]) ): ?>
+                        <span class="tag-featured">Más Vendido</span>    
+                    <?php endif ?>
+                </div>
+            <div class="badge-bottom">
+                <span class="badge-category">HOTEL  <?= $record->tipoHotel ?></span>
+                <span>⏱ <?= $record->dias ?> Días / <?= $record->dias - 1 ?> Noches</span>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="card-title-group">
+                <h2 class="card-title"><?= $record->nombreCorto ?></h2>
+                <div class="card-route">
+                    <svg fill="currentColor" viewBox="0 0 20 20"><path clip-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" fill-rule="evenodd"></path></svg>
+                    <span><?= implode(' · ',$record->destinos) ?></span>
+                </div>
+            </div>
+            <!-- Itinerary Details Accordion -->
+            <div class="itinerary-accordion">
+                <details>
+                    <summary>
+                        <span>Ver Itinerario Completo (<?= $record->dias ?> Días)</span>
+                        <span>▾</span>
+                    </summary>
+                    <div class="itinerary-list">
+                    <?php foreach($record->itinerarioCorto as $i => $item): ?>
+                        <div class="itinerary-item">
+                            <span class="day-marker"><?= $i ?></span>
+                            <span class="day-desc"><?= $item['actividad'] ?></span>
+                            <span class="day-city"><?= $item['ciudad'] ?></span>
+                        </div>
+                    <?php endforeach ?>
+                    </div>
+                </details>
+            </div>
+            <!-- Confidential Net Matrix Table -->
+            <div class="pricing-table-wrapper">
+                <table class="pricing-table">
+                    <thead>
+                        <tr>
+                            <th>01 PAX</th>
+                            <th>02 PAX</th>
+                            <th>03 PAX</th>
+                            <th>04 PAX</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>US$ <?= number_format($record->precios[0][1], 0) ?></td>
+                            <td>US$ <?= number_format($record->precios[0][2], 0) ?></td>
+                            <td>US$ <?= number_format($record->precios[0][3], 0) ?></td>
+                            <td class="pax-optimum">US$ <?= number_format($record->precios[0][4], 0) ?></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="deposit-badge-row">
+                    <span>Monto de Reserva:</span>
+                    <span class="deposit-val">US$ <?= number_format($record->params[0]['adelanto'], 0) ?> por pasajero</span>
+                </div>
+            </div>
+            <!-- Commission payout card -->
+            <div class="commission-box">
+                <div class="commission-header">
+                    <span class="commission-label">COMISION DEL ASESOR</span>
+                    <span class="payout-pill"><?= $porcentaje ?>% comisión</span>
+                </div>
+                <div class="commission-amount">US$ <?= $record->precios[0][4] * $porcentaje /100 ?></div>
+                <div class="commission-desc">Comisión por pasajero</div>
+                <div class="commission-total">Siguiente nivel de comisión (12%): US$ <?= $record->precios[0][4] * 12 /100 ?></div>
+            </div>
+            <!-- Actions -->
+            <div class="card-actions">
+                <button class="btn-booking" type="button">+ CREAR RESERVA INMEDIATA</button>
+                <div class="secondary-card-links">
+                    <a class="btn-outline-link" href="#">📄 Ficha Técnica (PDF)</a>
+                    <a class="btn-outline-link" href="#">📢 Brochure Comercial</a>
+                </div>
+            </div>
+        </div>
+    </article>
+<?php endforeach ?>

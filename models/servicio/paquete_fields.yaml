@@ -149,14 +149,13 @@ tabs:
             type: partial
             span: full
             tab: Servicios
-        
-        lugar:
-            label: Lugar
-            nameFrom: nombre
-            descriptionFrom: description
-            span: right
-            type: relation
-            tab: Informacion
+        #lugar:
+        #    label: Lugar
+        #    nameFrom: nombre
+        #    descriptionFrom: description
+        #    span: right
+        #    type: relation
+        #    tab: Informacion
         page_title:
             label: Page Title
             span: auto

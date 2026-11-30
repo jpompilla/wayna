@@ -1,0 +1,167 @@
+fields:
+    first_name:
+        span: left
+        label: backend::lang.user.first_name
+
+    last_name:
+        span: right
+        label: backend::lang.user.last_name
+tabs:
+    defaultTab: backend::lang.user.account
+    icons:
+        backend::lang.user.account: icon-user
+        backend::lang.user.groups: icon-users
+        backend::lang.user.permissions: icon-key
+
+    fields:
+        login:
+            span: left
+            label: backend::lang.user.login
+
+        email:
+            span: right
+            type: email
+            label: backend::lang.user.email
+
+        send_invite:
+            context: create
+            type: checkbox
+            label: backend::lang.user.send_invite
+            comment: backend::lang.user.send_invite_comment
+            default: true
+
+        password:
+            type: password
+            span: left
+            label: backend::lang.user.password
+
+        password_confirmation:
+            type: password
+            span: right
+            label: backend::lang.user.password_confirmation
+
+        cursos:
+            context: [create, update]
+            label: Cursos
+            nameFrom: nombre
+            commentAbove: resumen
+            type: relation
+            tab: Cursos
+        
+        calificacion:
+            type: nestedform
+            span: full
+            usePanelStyles: false
+            form:
+                fields:
+                    rango:
+                        label: Rango
+                        span: auto
+                        type: dropdown
+                        options:
+                            0: Embajador
+                            1: 1 Estrella
+                            2: 2 Estrellas
+                            3: 3 Estrellas
+                            4: 4 Estrellas
+                            5: 5 Estrellas
+                    porcentaje:
+                        label: Porcentaje de comision (%)
+                        span: auto
+                        min: 0
+                        max: 100
+                        step: 1
+                        default: 2
+                        type: number
+                    entrevista:
+                        label: Entrevista
+                        span: auto
+                        type: dropdown
+                        options:
+                            Pendiente: 0 - Pendiente
+                            Proceso: 1 - En proceso
+                            Aprobado: 2 - Aprobado
+                    fecha_entrevista:
+                        label: Fecha de entrevista
+                        span: auto
+                        type: datepicker
+                        mode: date
+            tab: Calificacion
+        calculo:
+            type: datatable
+            span: full
+            label: Calculo de comisiones
+            adding: true
+            deleting: true
+            columns:
+                activo:
+                    type: checkbox
+                    title: 'Actual'
+                    width: 70px
+                mes:
+                    type: string
+                    title: 'Mes (yyyy-mm)'
+                publicidad:
+                    type: dropdown
+                    title: 'Publicidad'
+                    options:
+                        No definido: 0 - No definido
+                        Organico : 1 - Organico
+                        Publicidad+ : 2 - Publicidad+
+                comision:
+                    type: string
+                    title: 'Comision (USD)'
+                rango:
+                    type: dropdown
+                    title: 'Rango (Nro Estrellas)'
+                    options:
+                        0: Embajador
+                        1: 1 Estrella
+                        2: 2 Estrellas
+                        3: 3 Estrellas
+                        4: 4 Estrellas
+                        5: 5 Estrellas
+                porcentaje:
+                    type: string
+                    title: 'Porcentaje (%)'
+            tab: Calificacion
+                        
+                        
+                        
+
+        #role:
+        #    context: [create, update]
+        #    label: backend::lang.user.role_field
+        #    commentAbove: backend::lang.user.role_comment
+        #    type: radio
+#
+        #groups:
+        #    context: [create, update]
+        #    label: backend::lang.user.groups
+        #    commentAbove: backend::lang.user.groups_comment
+        #    type: checkboxlist
+        #    tab: backend::lang.user.groups
+
+#secondaryTabs:
+#    fields:
+#        btn_impersonate:
+#            label: ""
+#            context: [update]
+#            path: $/soroche/wayna/controllers/negocios/_btn_impersonate.php
+#            type: partial
+#        btn_unsuspend:
+#            label: ""
+#            context: [update]
+#            path: $/soroche/wayna/controllers/negocios/_btn_unsuspend.php
+#            type: partial
+#        btn_password_reset:
+#            label: ""
+#            context: [update]
+#            path: $/soroche/wayna/controllers/negocios/_btn_password_reset.php
+#            type: partial
+#        avatar:
+#            label: backend::lang.user.avatar
+#            type: fileupload
+#            mode: image
+#            imageHeight: 250
+#            imageWidth: 250

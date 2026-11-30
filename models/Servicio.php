@@ -65,10 +65,6 @@ class Servicio extends Model
             'otherKey' => 'negocio_id'
         ],
     ];
-
-    public function getDiasAttribute(){
-        return count($this->items);
-    }
     
     public function getNegocioOptions(){    
         $rpta = [];
@@ -119,6 +115,50 @@ class Servicio extends Model
         }
         return $itinerario;
     }
+
+    public function getItinerarioCortoAttribute(){
+        $rpta = [];
+        $patron = '/Dia\s+\d+\s*:\s*([^+(]+?)(?:\s*\+\s*[^(]+\(([^)]+)\))?$/u';
+
+        if(isset($this->items))
+        foreach($this->items as $i => $item){
+            $dia = $i + 1;
+            $rpta[$dia] = ['actividad' => '', 'ciudad' => ''];
+            if (array_key_exists('nombre', $item) && preg_match($patron, $item['nombre'], $matches)) {
+                $rpta[$dia] =  [
+                    'actividad' => trim($matches[1]),
+                    'ciudad'    => isset($matches[2]) ? trim($matches[2]) : '',
+                ];
+            }
+        } 
+
+        return $rpta;
+    }
+
+    public function getDestinosAttribute(){
+        $rpta = [];
+        $ubicaciones_buscadas = ['Cusco', 'Puno', 'Lima', 'Ica'];
+        $patron = '/\b(' . implode('|', $ubicaciones_buscadas) . ')\b/i';
+        preg_match_all($patron, $this->nombre, $coincidencias);
+        $rpta = array_values(array_unique($coincidencias[0]));
+        return $rpta;
+    }
+
+    public function getNombreCortoAttribute(){
+        $rpta = '';
+        $rpta = trim(preg_replace('/\s*\([^)]*\)/', '', $this->nombre));
+        return $rpta;
+    }
+
+    public function getTipoHotelAttribute(){
+        $rpta = '';
+
+        if (preg_match('/\(([^)]+)\)/', $this->nombre, $coincidencias)) {
+            $rpta = $coincidencias[1];
+        }
+
+        return $rpta;
+    }
     
     public function getCalificationAttribute(){
         return 5;
@@ -126,6 +166,10 @@ class Servicio extends Model
     
     public function getDurationAttribute(){
         return count($this->items);
+    }
+
+    public function getDiasAttribute(){
+        return isset($this->items)? count($this->items) : 0;
     }
 
     public function getIncluyeAlmuerzoAttribute(){

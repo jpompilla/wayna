@@ -1,0 +1,1686 @@
+<?php Block::put('breadcrumb') ?>
+    <ul>
+        <li><a href="<?= Backend::url('soroche/wayna/embajadores') ?>">Embajadores</a></li>
+        <li><strong>Dashboard</strong></li>
+    </ul>
+<?php Block::endPut() ?>
+
+<?php if (!$this->fatalError): ?>
+
+<div class="page-container">
+    <main class="main-content">
+        <!-- 2. CABECERA DE BIENVENIDA -->
+        <section class="hero-banner">
+            <div class="hero-info">
+                <div class="hero-badges">
+                    <span class="badge-official">
+                        <span class="material-symbols-outlined fill" style="font-size: 15px;">stars</span>
+                        Programa Oficial de Embajadores
+                    </span>
+                    <span class="badge-id">ID Asesor: #E<?= sprintf('%04d', $formModel->id) ?> </span>
+                </div>
+                <h1 class="hero-title">Bienvenido(a), <?= $formModel->full_name ?></h1>
+                <p class="hero-status">
+                    <strong>Nivel Actual:</strong> Embajador <?= ($formModel->calificacion['rango'] ? $formModel->calificacion['rango'].' Estrella(s)' : '') ?><span class="stars-inline"><?= str_repeat("★", $formModel->calificacion['rango']) ?><?= str_repeat("☆", 5-$formModel->calificacion['rango']) ?></span>
+                    <span class="bullet">•</span>
+                    <span>Región Activa: America Norte (Hispanos)</span>
+                </p>
+            </div>
+            <div class="hero-metrics-pill">
+                <div class="metric-block">
+                    <span class="metric-label">Comisión Activa (Este Mes)</span>
+                    <div class="metric-value-row">
+                        <span class="metric-value-huge"><?= $formModel->calificacion['porcentaje'] ?>%</span>
+                        <span class="growth-tag">
+                            <span class="material-symbols-outlined">trending_up</span> +<?= $formModel->calificacion['porcentaje'] - 2 ?>% vs inicio
+                        </span>
+                    </div>
+                </div>
+                <div class="metric-divider"></div>
+                <div class="metric-block">
+                    <?php
+                        date_default_timezone_set('America/Lima');
+                        $dias =  date('t') - date('d') + 1;
+                    ?>
+                    <span class="metric-label">Cierre de Periodo</span>
+                    <p class="metric-secondary-val"><?= $dias ?> Día(s) restantes</p>
+                    <span class="metric-subtext">Liquidación el día <?= date('t/m') ?></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. PARRILLA DE EVOLUCIÓN DE COMISIONES (12 MESES) -->
+        <section class="commissions-card">
+            <div class="section-header-row">
+                <div class="section-title-wrap">
+                    <h2 class="section-title">
+                        <span class="material-symbols-outlined title-icon">calendar_month</span>
+                        Evolución de Comisiones
+                    </h2>
+                    <p class="section-subtitle">Monitoreo del porcentaje de comisiones desbloqueados mes a mes.</p>
+                </div>
+                <div class="legend-group">
+                    <div class="legend-item">
+                        <span class="legend-dot history"></span>
+                        <span>Histórico</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-dot active"></span>
+                        <span>Mes Actual (Activo)</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-dot future"></span>
+                        <span>Proyectado</span>
+                    </div>
+                </div>
+            </div>
+            <!--?= dd($formModel->calificacion['calculo']) ?-->
+            <div class="months-grid">
+            <?php 
+                $activo = false;
+            ?>
+            <?php foreach($formModel->calculo as $m => $mes): ?>
+                <div class="month-tile <?= $mes['activo'] ? 'current-active' : '' ?> <?= $activo ? 'future' : '' ?>">
+                    <span class="month-name"><?= date('M y', strtotime($mes['mes'])) ?></span>
+                    <span class="month-pct"><?= $mes['porcentaje'] ?>%</span>
+                    <?php if(isset($mes['publicidad']) && $mes['publicidad'] == 'Publicidad+'): ?>
+                        <span class="month-tag highlight">Publicidad+</span>
+                    <?php else: ?>
+                        <span class="month-tag"><?= $mes['publicidad'] ?></span>        
+                    <?php endif ?>                    
+                </div>
+                <?php 
+                    $activo = $activo || $mes['activo'];
+                ?>
+            <?php endforeach ?>              
+            </div>
+        </section>
+
+        <div class="dashboard-columns">
+            <!-- ================= COLUMNA 1: ENTRENAMIENTO & CERTIFICACIÓN ================= -->
+            <section class="column-card">
+                <div class="column-header">
+                    <div class="column-title-box">
+                        <div class="icon-square">
+                            <span class="material-symbols-outlined">school</span>
+                        </div>
+                        <div>
+                            <h2>Campus Virtual</h2>
+                            <p>Entrenamiento &amp; Certificación oficial Machupicchu Plus</p>
+                        </div>
+                    </div>
+                    <span class="material-symbols-outlined" style="color: #00677c;">verified</span>
+                </div>
+                <!-- Tarjeta de Certificado -->
+                <div class="certificate-box">
+                    <div class="certificate-details">
+                        <div class="cert-icon-wrap">
+                            <span class="material-symbols-outlined fill" style="font-size: 26px;">workspace_premium</span>
+                        </div>
+                        <div>
+                            <span class="cert-sub">Certificación Oficial</span>
+                            <h3 class="cert-title">Embajador Machupicchu Plus</h3>
+                            <p class="cert-recipient">Emitido para <?= $formModel->full_name ?></p>
+                        </div>
+                    </div>
+                    <div class="cert-actions">
+                        <button class="btn-download-cert">
+                            <span class="material-symbols-outlined" style="font-size: 16px;">download</span>
+                                Descargar Certificado (PDF)
+                        </button>
+                        <button aria-label="Ver online" class="btn-icon-secondary">
+                            <span class="material-symbols-outlined">visibility</span>
+                        </button>
+                    </div>
+                </div>
+                <!-- Tarjeta Entrevista Final -->
+                <div class="interview-box">
+                    <div class="interview-left">
+                        <div class="check-circle-icon">
+                            <span class="material-symbols-outlined fill">check_circle</span>
+                        </div>
+                    <div>
+                        <p class="interview-title">Entrevista Final</p>
+                        <p class="interview-sub">Conocimiento y habilidades de venta</p>
+                    </div>
+                </div>
+                    <div>
+                        <div class="interview-badge <?= $formModel->calificacion['entrevista'] ?>"><?= $formModel->calificacion['entrevista'] ?></div>
+                        <?php if(isset($formModel->calificacion['fecha_entrevista'])): ?>
+                            <p class="interview-date"><?= date('d/m/Y',strtotime($formModel->calificacion['fecha_entrevista'])) ?></p>    
+                        <?php else: ?>
+                            <p class="interview-date">Por programar</p>
+                        <?php endif ?>
+                    </div>
+                </div>
+                <!-- Cursos de la Certificación -->
+                <div class="courses-section">
+                    <?php 
+                        $completados = 0;
+                        foreach ($formModel->aulas as $a)
+                          if($a->progreso == 100)
+                            $completados++
+                    ?>
+                    <div class="courses-header">
+                        <span class="courses-title">Cursos del Programa</span>
+                        <span class="courses-counter"><?= $completados ?> de <?= count($formModel->aulas) ?> Completados</span>
+                    </div>
+                    
+                    <?php foreach($formModel->aulas as $a => $aula): ?>
+                        <div class="course-item">
+                            <div class="course-meta">
+                                <span class="course-name"><?= $aula->curso->nombre ?></span>
+                                <?php if($aula->progreso == 100): ?>
+                                    <span class="course-pct completed">
+                                        <span class="material-symbols-outlined" style="font-size: 15px;">check</span> 100%
+                                    </span>    
+                                <?php else: ?>
+                                    <span class="course-pct in-progress"><?= $aula->progreso ?>%</span>            
+                                <?php endif ?>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <?php if($aula->progreso == 100): ?>
+                                    <div class="progress-bar-fill success"></div>
+                                <?php else: ?>
+                                    <div class="progress-bar-fill accent" style="width:<?= $aula->progreso ?>%;"></div>
+                                <?php endif ?>
+                            </div>
+                        </div>
+                    <?php endforeach ?>
+                </div>
+            </section>
+                <!-- ================= COLUMNA 2: ESCALAFÓN & SIGUIENTE NIVEL ================= -->
+            <section class="column-card">
+                <div class="column-header">
+                    <div class="column-title-box">
+                        <div class="icon-square">
+                            <span class="material-symbols-outlined">military_tech</span>
+                        </div>
+                        <div>
+                            <h2>Estado &amp; Siguiente Nivel</h2>
+                            <p>Progreso de ascenso de comisiones</p>
+                        </div>
+                    </div>
+                    <span class="pill-badge">Meta Activa</span>
+                </div>
+                <!-- Transición de Nivel -->
+                <div class="ranking-box">
+                    <div class="level-transition">
+                        <div class="level-col">
+                            <span class="level-label">Nivel Actual</span>
+                            <h3 class="level-name">Embajador <?= ($formModel->calificacion['rango'] ? $formModel->calificacion['rango'].' Estrella(s)' : '') ?></h3>
+                            <div class="stars-row">
+                                <?php for($i=1; $i <= $formModel->calificacion['rango']; $i++): ?>
+                                    <span class="material-symbols-outlined fill" style="font-size: 17px;">star</span>
+                                <?php endfor ?>
+                                <?php for($i=1; $i <= 5 - $formModel->calificacion['rango']; $i++): ?>
+                                    <span class="material-symbols-outlined star-empty" style="font-size: 17px;">star</span>
+                                <?php endfor ?>
+                            </div>
+                        </div>
+                        <div class="arrow-icon-col">
+                            <span class="material-symbols-outlined">arrow_forward</span>
+                        </div>
+                        <div class="level-col" style="text-align: right;">
+                            <span class="level-label next">Siguiente Nivel</span>
+                            <h3 class="level-name">Embajador <?= ($formModel->calificacion['rango'] ? ($formModel->calificacion['rango'] + 1).' Estrella(s)' : '') ?></h3>
+                            <div class="stars-row right">
+                                <?php for($i=1; $i <= $formModel->calificacion['rango']+1; $i++): ?>
+                                    <span class="material-symbols-outlined fill" style="font-size: 17px;">star</span>
+                                <?php endfor ?>
+                                <?php for($i=1; $i <= 5 - $formModel->calificacion['rango']-1; $i++): ?>
+                                    <span class="material-symbols-outlined star-empty" style="font-size: 17px;">star</span>
+                                <?php endfor ?>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="commission-jump">
+                        <span>Comisión actual: <strong><?= $formModel->calificacion['porcentaje'] ?>%</strong></span>
+                        <span class="jump-target">Siguiente escalón: <strong>12%</strong></span>
+                    </div>
+                <div class="target-progress-block">
+                <div class="target-labels">
+                <strong>$8,450 USD <span style="font-weight: 400;">generados</span></strong>
+                <span>Meta: $12,000 USD</span>
+                </div>
+                <div class="progress-bar-bg" style="height: 8px;">
+                <div class="progress-bar-fill" style="width: 70.4%; background: linear-gradient(90deg, var(--primary) 0%, var(--primary-dark) 100%);"></div>
+                </div>
+                <p class="target-hint">
+                <span class="material-symbols-outlined" style="font-size: 14px;">flag</span>
+                            Faltan sólo $3,550 USD para ascender al 18%
+                            </p>
+                </div>
+                </div>
+                <!-- Historial de cobros -->
+                <div class="history-section">
+                <div class="history-header">
+                <span class="history-title">Comisiones Cobradas (Últimos 6 Meses)</span>
+                <span class="history-tag">Total USD</span>
+                </div>
+                <div class="history-list">
+                <div class="history-item">
+                <div class="history-month-row">
+                <span class="history-dot"></span>
+                <span>Noviembre 2023</span>
+                </div>
+                <div class="history-amount-wrap">
+                <span class="history-amount">$1,850 USD</span>
+                <span class="status-badge-settled">Liquidado</span>
+                </div>
+                </div>
+                <div class="history-item">
+                <div class="history-month-row">
+                <span class="history-dot"></span>
+                <span>Diciembre 2023</span>
+                </div>
+                <div class="history-amount-wrap">
+                <span class="history-amount">$2,400 USD</span>
+                <span class="status-badge-settled">Liquidado</span>
+                </div>
+                </div>
+                <div class="history-item">
+                <div class="history-month-row">
+                <span class="history-dot"></span>
+                <span>Enero 2024</span>
+                </div>
+                <div class="history-amount-wrap">
+                <span class="history-amount">$1,900 USD</span>
+                <span class="status-badge-settled">Liquidado</span>
+                </div>
+                </div>
+                <div class="history-item">
+                <div class="history-month-row">
+                <span class="history-dot"></span>
+                <span>Febrero 2024</span>
+                </div>
+                <div class="history-amount-wrap">
+                <span class="history-amount">$2,100 USD</span>
+                <span class="status-badge-settled">Liquidado</span>
+                </div>
+                </div>
+                <div class="history-item">
+                <div class="history-month-row">
+                <span class="history-dot"></span>
+                <span>Marzo 2024</span>
+                </div>
+                <div class="history-amount-wrap">
+                <span class="history-amount">$2,650 USD</span>
+                <span class="status-badge-settled">Liquidado</span>
+                </div>
+                </div>
+                <div class="history-item pending">
+                <div class="history-month-row">
+                <span class="history-dot"></span>
+                <strong>Abril 2024 (En curso)</strong>
+                </div>
+                <div class="history-amount-wrap">
+                <span class="history-amount">$2,950 USD</span>
+                <span class="status-badge-pending">Por Liquidar</span>
+                </div>
+                </div>
+                </div>
+                </div>
+            </section>
+<!-- ================= COLUMNA 3: MÉTRICAS RÁPIDAS & HERRAMIENTAS ================= -->
+<section class="column-card">
+<div class="column-header">
+<div class="column-title-box">
+<div class="icon-square">
+<span class="material-symbols-outlined">bolt</span>
+</div>
+<div>
+<h2>Métricas &amp; Herramientas</h2>
+<p>Gestión directa de ventas y retiros</p>
+</div>
+</div>
+<span class="material-symbols-outlined" style="color: var(--text-secondary);">tune</span>
+</div>
+<!-- Enlace Personal de Referido -->
+<div class="referral-box">
+<div class="referral-top">
+<span class="referral-label">Enlace Personal de Venta</span>
+<span class="referral-cookie">Cookie: 60 días</span>
+</div>
+<div class="copy-input-group">
+<div class="copy-field">machupicchuplus.com/exp?ref=carlos-mendoza</div>
+<button class="btn-copy" id="copy-btn" onclick="copyReferralLink()">
+<span class="material-symbols-outlined" style="font-size: 15px;">content_copy</span>
+<span id="copy-text">Copiar</span>
+</button>
+</div>
+<p class="referral-note">Comparte este enlace con grupos de trekking, agencias aliadas o clientes directos.</p>
+</div>
+<!-- Resumen Financiero -->
+<div class="financial-duo">
+<div class="financial-card">
+<span class="fin-label">Acumulado 2024</span>
+<p class="fin-val">$9,600</p>
+<span class="fin-footer">Generado este año</span>
+</div>
+<div class="financial-card accent">
+<span class="fin-label">Por Cobrar</span>
+<p class="fin-val">$2,950</p>
+<span class="fin-footer">Periodo Abril</span>
+</div>
+</div>
+<button class="btn-withdraw">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+          Solicitar Retiro Anticipado
+        </button>
+<!-- Accesos Directos Recursos Comerciales -->
+<div class="resources-section">
+<span class="resources-heading">Recursos Comerciales 2026</span>
+<a class="resource-link" href="#">
+<div class="resource-main">
+<span class="material-symbols-outlined resource-icon">auto_stories</span>
+<div>
+<p class="resource-title">Catálogo Oficial de Tours 2026</p>
+<p class="resource-desc">PDF interactivo con itinerarios y fotos HD</p>
+</div>
+</div>
+<span class="material-symbols-outlined resource-chevron">arrow_forward</span>
+</a>
+<a class="resource-link" href="#">
+<div class="resource-main">
+<span class="material-symbols-outlined resource-icon">table_chart</span>
+<div>
+<p class="resource-title">Tarifario de Grupos &amp; Privados</p>
+<p class="resource-desc">Márgenes netos y suplementos de hotel</p>
+</div>
+</div>
+<span class="material-symbols-outlined resource-chevron">arrow_forward</span>
+</a>
+<a class="resource-link" href="#">
+<div class="resource-main">
+<span class="material-symbols-outlined resource-icon" style="color: #00677c;">support_agent</span>
+<div>
+<p class="resource-title">Soporte VIP a Asesores (WhatsApp)</p>
+<p class="resource-desc">Atención en vivo para confirmación de cupos</p>
+</div>
+</div>
+<span class="material-symbols-outlined resource-chevron">arrow_forward</span>
+</a>
+</div>
+</section>
+</div>
+
+    </main>
+</div>
+
+<!-- Tipografía Google Fonts & Iconos de Google -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    /* ========================================================
+       VARIABLES CSS Y RESET GLOBAL (CSS Vanilla Puro)
+       ======================================================== */
+    :root {
+      --primary: #FF5733;
+      --primary-dark: #b72301;
+      --primary-light: #ffdad3;
+      --primary-subtle: #fff1ee;
+      --primary-hover: #e04825;
+      
+      --bg-main: #fcf9f8;
+      --card-bg: #ffffff;
+      --surface-low: #f6f3f2;
+      --surface-mid: #f0eded;
+      --surface-high: #e5e2e1;
+      
+      --text-main: #1c1b1b;
+      --text-muted: #5b403a;
+      --text-secondary: #746d6b;
+      --outline-border: #e8e2e0;
+      
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --success-text: #065f46;
+      
+      --nav-bg: #09090b;
+      --nav-border: #18181b;
+      --nav-muted: #a1a1aa;
+      
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-full: 9999px;
+      
+      --shadow-soft: 0 4px 20px -2px rgba(28, 27, 27, 0.05), 0 2px 6px -1px rgba(28, 27, 27, 0.03);
+      --shadow-hover: 0 10px 25px -4px rgba(28, 27, 27, 0.08);
+      
+      --transition-standard: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html{
+        font-size: medium;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: color var(--transition-standard);
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      outline: none;
+    }
+
+    input {
+      font-family: inherit;
+      outline: none;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      line-height: 1;
+      display: inline-block;
+      vertical-align: middle;
+      font-size: 20px;
+    }
+
+    .material-symbols-outlined.fill {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    /* ========================================================
+       CONTENIDO PRINCIPAL Y CONTENEDOR
+       ======================================================== */
+    main.main-content {
+      max-width: 1540px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+      flex: 1;
+    }
+
+    /* ========================================================
+       2. CABECERA DE BIENVENIDA
+       ======================================================== */
+    
+    .hero-banner {
+      background-color: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem 2.25rem;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--outline-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .hero-badges {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .badge-official {
+      background-color: var(--primary-subtle);
+      color: var(--primary-dark);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--radius-full);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .badge-id {
+      background-color: var(--surface-high);
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-full);
+    }
+
+    .hero-title {
+      font-size: 1.95rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text-main);
+      margin: 0px;
+      line-height: 1.50;
+    }
+
+    .hero-status {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .hero-status strong {
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .hero-status .stars-inline {
+      color: var(--primary);
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .hero-status .bullet {
+      color: #c7bdb9;
+    }
+    
+    /* Métricas destacadas en cabecera */
+    
+    .hero-metrics-pill {
+      background-color: var(--surface-low);
+      border: 1px solid var(--outline-border);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1.6rem;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .metric-block {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .metric-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .metric-value-row {
+      display: flex;
+      align-items: baseline;
+      gap: 0.55rem;
+      margin-top: 0.15rem;
+    }
+
+    .metric-value-huge {
+      font-size: 2.1rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      line-height: 1;
+    }
+
+    .growth-tag {
+      background-color: var(--success-bg);
+      color: var(--success-text);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2rem;
+    }
+
+    .growth-tag .material-symbols-outlined {
+      font-size: 14px;
+    }
+
+    .metric-divider {
+      width: 1px;
+      height: 42px;
+      background-color: var(--surface-high);
+    }
+
+    .metric-secondary-val {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-top: 0.2rem;
+    }
+
+    .metric-subtext {
+      font-size: 0.73rem;
+      color: var(--text-secondary);
+    }
+    
+    /* ========================================================
+       3. PARRILLA DE EVOLUCIÓN DE COMISIONES (12 MESES)
+       ======================================================== */
+    .commissions-card {
+      background-color: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 1.6rem 2.25rem;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--outline-border);
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .section-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .section-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-title .title-icon {
+      color: var(--primary);
+    }
+
+    .section-subtitle {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .legend-group {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .legend-dot.history { background-color: var(--surface-high); }
+    .legend-dot.active { background-color: var(--primary); }
+
+    .months-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 0.75rem;
+      align-items: stretch;
+      padding-top: 0.25rem;
+    }
+
+    .month-tile {
+      background-color: var(--surface-low);
+      border: 1px solid var(--outline-border);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 0.5rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform var(--transition-standard), box-shadow var(--transition-standard);
+    }
+
+    .month-tile:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .month-name {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .month-pct {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin: 0.5rem 0;
+      line-height: 1;
+    }
+
+    .month-tag {
+      font-size: 0.67rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .month-tag.highlight {
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    /* Mes Actual Destacado */
+    .month-tile.current-active {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #ffffff;
+      border: 2px solid var(--primary-dark);
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(255, 87, 51, 0.35);
+      z-index: 2;
+    }
+
+    .month-tile.current-active .month-name {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      padding: 0.15rem 0.3rem;
+      border-radius: 4px;
+      font-size: 0.65rem;
+    }
+
+    .month-tile.current-active .month-pct {
+      color: #ffffff;
+      font-size: 1.5rem;
+      font-weight: 900;
+    }
+
+    .month-tile.current-active .month-tag {
+      color: rgba(255, 255, 255, 0.95);
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+    .future {
+      border: 1.5px dashed var(--outline-border);
+      opacity: 0.50;
+    }
+
+    /* ========================================================
+       4. GRID PRINCIPAL DE 3 COLUMNAS
+       ======================================================== */
+    .dashboard-columns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    .column-card {
+      background-color: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 1.6rem;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--outline-border);
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    .column-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--surface-mid);
+      padding-bottom: 0.85rem;
+    }
+
+    .column-title-box {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .icon-square {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-md);
+      background-color: var(--primary-subtle);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-square::before{
+        content: none;
+      }
+
+    .column-title-box h2 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+
+    .column-title-box p {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .pill-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--radius-full);
+      background-color: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    /* --- COLUMNA 1: ENTRENAMIENTO & CERTIFICACIÓN --- */
+    .certificate-box {
+      background: linear-gradient(135deg, var(--surface-low) 0%, #ebe7e5 100%);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+      border: 1px solid var(--outline-border);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .certificate-details {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+    }
+
+    .cert-icon-wrap {
+      width: 44px;
+      height: 44px;
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      flex-shrink: 0;
+    }
+
+    .cert-sub {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: 0.05em;
+    }
+
+    .cert-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin: 0.15rem 0;
+    }
+
+    .cert-recipient {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .cert-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .btn-download-cert {
+      flex: 1;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      box-shadow: 0 3px 8px rgba(255, 87, 51, 0.25);
+      transition: opacity var(--transition-standard);
+    }
+
+    .btn-download-cert:hover {
+      opacity: 0.92;
+    }
+
+    .btn-icon-secondary {
+      background-color: #ffffff;
+      border: 1px solid var(--outline-border);
+      color: var(--text-main);
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background var(--transition-standard);
+    }
+
+    .btn-icon-secondary:hover {
+      background-color: var(--surface-high);
+    }
+
+    .interview-box {
+      background-color: var(--surface-low);
+      border: 1px solid var(--outline-border);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .interview-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .check-circle-icon {
+      width: 34px;
+      height: 34px;
+      background-color: #d1fae5;
+      color: var(--success);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .interview-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.3rem;
+    }
+
+    .interview-sub {
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      margin-bottom: 0;
+    }
+
+    .interview-badge {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--radius-sm);
+      text-align: right;
+    }
+    .Aprobado {
+      background-color: #d1fae5;
+      color: #065f46;
+    }
+    .Proceso {
+      background-color: #faedd1;
+      color: #f18109;
+    }
+    .Pendiente {
+      background-color: #fad9d1;
+      color: #ff5733;
+    }
+
+    .interview-date {
+      font-size: 0.65rem;
+      color: var(--text-secondary);
+      text-align: right;
+      margin: 0.15rem 0 0;
+    }
+
+    .courses-section {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .courses-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .courses-title {
+      font-size: 0.73rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-main);
+    }
+
+    .courses-counter {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .course-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .course-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+    }
+
+    .course-name {
+      font-weight: 500;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 80%;
+    }
+
+    .course-pct {
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.15rem;
+    }
+
+    .course-pct.completed {
+      color: var(--success);
+    }
+
+    .course-pct.in-progress {
+      color: var(--primary);
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 6px;
+      background-color: var(--surface-high);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      border-radius: var(--radius-full);
+    }
+
+    .progress-bar-fill.success {
+      background-color: var(--success);
+      width: 100%;
+    }
+
+    .progress-bar-fill.accent {
+      background-color: var(--primary);
+      width: 85%;
+    }
+
+    /* --- COLUMNA 2: ESCALAFÓN & SIGUIENTE NIVEL --- */
+    .ranking-box {
+      background-color: var(--surface-low);
+      border: 1px solid var(--outline-border);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .level-transition {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .level-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .level-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+    }
+
+    .level-label.next {
+      color: var(--primary);
+      text-align: right;
+    }
+
+    .level-name {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .stars-row {
+      display: flex;
+      gap: 2px;
+      color: var(--primary);
+      margin-top: 0.2rem;
+    }
+
+    .stars-row.right {
+      justify-content: flex-end;
+    }
+
+    .stars-row .star-empty {
+      color: #d1c7c4;
+    }
+
+    .arrow-icon-col {
+      color: var(--primary);
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .commission-jump {
+      background-color: #ffffff;
+      border: 1px solid var(--outline-border);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+    }
+
+    .commission-jump .jump-target {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .target-progress-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .target-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+    }
+
+    .target-labels strong {
+      font-weight: 800;
+    }
+
+    .target-labels span {
+      color: var(--text-secondary);
+    }
+
+    .target-hint {
+      font-size: 0.73rem;
+      color: var(--primary-dark);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .history-section {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .history-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .history-title {
+      font-size: 0.73rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-main);
+    }
+
+    .history-tag {
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .history-item {
+      background-color: var(--surface-low);
+      border: 1px solid var(--outline-border);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      transition: background-color var(--transition-standard);
+    }
+
+    .history-item:hover {
+      background-color: var(--surface-mid);
+    }
+
+    .history-month-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .history-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--success);
+    }
+
+    .history-amount-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .history-amount {
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .status-badge-settled {
+      background-color: var(--success-bg);
+      color: var(--success-text);
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+    }
+
+    .history-item.pending {
+      background-color: var(--primary-subtle);
+      border-left: 3px solid var(--primary);
+    }
+
+    .history-item.pending .history-dot {
+      background-color: var(--primary);
+    }
+
+    .history-item.pending .history-amount {
+      color: var(--primary-dark);
+      font-weight: 900;
+    }
+
+    .status-badge-pending {
+      background-color: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+    }
+
+    /* --- COLUMNA 3: MÉTRICAS & HERRAMIENTAS --- */
+    .referral-box {
+      background-color: var(--surface-low);
+      border: 1px solid var(--outline-border);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .referral-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .referral-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .referral-cookie {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .copy-input-group {
+      display: flex;
+      gap: 0.45rem;
+    }
+
+    .copy-field {
+      flex: 1;
+      background-color: #ffffff;
+      border: 1px solid var(--outline-border);
+      border-radius: var(--radius-sm);
+      padding: 0.45rem 0.65rem;
+      font-size: 0.75rem;
+      font-family: monospace;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .btn-copy {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      white-space: nowrap;
+      transition: opacity var(--transition-standard);
+    }
+
+    .btn-copy:hover {
+      opacity: 0.92;
+    }
+
+    .referral-note {
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+    }
+
+    .financial-duo {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .financial-card {
+      background-color: var(--surface-low);
+      border: 1px solid var(--outline-border);
+      border-radius: var(--radius-md);
+      padding: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .financial-card.accent {
+      border-top: 3px solid var(--primary);
+    }
+
+    .fin-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .financial-card.accent .fin-label {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .fin-val {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--text-main);
+      line-height: 1.1;
+      margin: 0.2rem 0;
+    }
+
+    .financial-card.accent .fin-val {
+      color: var(--primary);
+    }
+
+    .fin-footer {
+      font-size: 0.68rem;
+      color: var(--text-secondary);
+    }
+
+    .btn-withdraw {
+      width: 100%;
+      background-color: var(--surface-mid);
+      color: var(--text-main);
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.75rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--outline-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: background-color var(--transition-standard);
+    }
+
+    .btn-withdraw:hover {
+      background-color: var(--surface-high);
+    }
+
+    .btn-withdraw .material-symbols-outlined {
+      color: var(--primary);
+    }
+
+    .resources-section {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .resources-heading {
+      font-size: 0.73rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-main);
+    }
+
+    .resource-link {
+      background-color: var(--surface-low);
+      border: 1px solid var(--outline-border);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all var(--transition-standard);
+    }
+
+    .resource-link:hover {
+      background-color: #ffffff;
+      border-color: var(--primary-light);
+      transform: translateX(2px);
+    }
+
+    .resource-main {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .resource-icon {
+      color: var(--primary);
+    }
+
+    .resource-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .resource-desc {
+      font-size: 0.68rem;
+      color: var(--text-secondary);
+    }
+
+    .resource-chevron {
+      color: var(--text-secondary);
+      font-size: 16px;
+    }
+
+    /* ========================================================
+       5. BANNER INFERIOR DE INCENTIVO
+       ======================================================== */
+    .award-banner {
+      background-color: var(--surface-low);
+      border: 1px solid var(--outline-border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .award-content {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+    }
+
+    .award-icon-circle {
+      width: 46px;
+      height: 46px;
+      background-color: #ffffff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      flex-shrink: 0;
+    }
+
+    .award-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .award-description {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.1rem;
+    }
+
+    .award-link {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      white-space: nowrap;
+    }
+
+    .award-link:hover {
+      color: var(--primary-dark);
+      text-decoration: underline;
+    }
+
+    /* ========================================================
+       6. FOOTER INSTITUCIONAL
+       ======================================================== */
+    .main-footer {
+      background-color: var(--surface-low);
+      border-top: 1px solid var(--outline-border);
+      margin-top: 2rem;
+      padding: 1.75rem 2rem;
+    }
+
+    .footer-container {
+      max-width: 1540px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-brand-side {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .footer-brand-side strong {
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    .footer-links-side {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .footer-links-side a:hover {
+      color: var(--primary);
+    }
+
+    /* Responsividad escritorio adaptable */
+    @media (max-width: 1200px) {
+      .months-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+      .dashboard-columns {
+        grid-template-columns: 1fr;
+      }
+    }
+</style>
+
+<?php else: ?>
+    <p class="flash-message static error"><?= e($this->fatalError) ?></p>
+<?php endif ?>

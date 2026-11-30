@@ -1,0 +1,96 @@
+<div class="filter-group-container">
+    <!-- Hotel Category Filters -->
+    <div class="filter-cluster" data-purpose="filter-hotel-category">
+        <span class="filter-label">Categoría:</span>
+        <button 
+            data-request="onFiltro"
+            data-request-data="estrellas: 0, duracion: '<?= $duracion ?>'" 
+            data-attach-loading
+            data-request-update="filtro_productos: '#filtro', lista_productos: '#lista'"
+            class="filter-pill <?= $estrellas == 0 ? 'active' : '' ?>" 
+            type="button">
+            Todos
+        </button>
+        <button 
+            data-request="onFiltro"
+            data-request-data="estrellas: 3, duracion: '<?= $duracion ?>'" 
+            data-attach-loading
+            data-request-update="filtro_productos: '#filtro', lista_productos: '#lista'"
+            class="filter-pill <?= $estrellas == 3 ? 'active' : '' ?>" 
+            type="button">
+            3 Estrellas
+        </button>
+        <button 
+            data-request="onFiltro"
+            data-request-data="estrellas: 4, duracion: '<?= $duracion ?>'" 
+            data-attach-loading
+            data-request-update="filtro_productos: '#filtro', lista_productos: '#lista'"
+            class="filter-pill <?= $estrellas == 4 ? 'active' : '' ?>" 
+            type="button">
+            4 Estrellas
+        </button>
+    </div>
+    <!-- Duration Filters -->
+    <div class="filter-cluster" data-purpose="filter-duration">
+        <span class="filter-label">Duración:</span>
+        <button 
+            data-request="onFiltro"
+            data-request-data="estrellas: <?= $estrellas ?>, duracion: 'D'" 
+            data-attach-loading
+            data-request-update="filtro_productos: '#filtro', lista_productos: '#lista'"
+            class="filter-pill <?= $duracion == 'D' ? 'active' : '' ?>" 
+            type="button">
+            Todos 
+        </button>
+        <button 
+            data-request="onFiltro"
+            data-request-data="estrellas: <?= $estrellas ?>, duracion: '5D|6D'" 
+            data-attach-loading
+            data-request-update="filtro_productos: '#filtro', lista_productos: '#lista'"
+            class="filter-pill <?= $duracion == '5D|6D' ? 'active' : '' ?>" 
+            type="button">
+            5-6 Días
+        </button>
+        <button 
+            data-request="onFiltro"
+            data-request-data="estrellas: <?= $estrellas ?>, duracion: '7D'" 
+            data-attach-loading
+            data-request-update="filtro_productos: '#filtro', lista_productos: '#lista'"
+            class="filter-pill <?= $duracion == '7D' ? 'active' : '' ?>" 
+            type="button">
+            7 Días
+        </button>
+        <button 
+            data-request="onFiltro"
+            data-request-data="estrellas: <?= $estrellas ?>, duracion: '8D'" 
+            data-attach-loading
+            data-request-update="filtro_productos: '#filtro', lista_productos: '#lista'"
+            class="filter-pill <?= $duracion == '8D' ? 'active' : '' ?>" 
+            type="button">
+            8 Días
+        </button>
+        <button 
+            data-request="onFiltro"
+            data-request-data="estrellas: <?= $estrellas ?>, duracion: '9D|10D'" 
+            data-attach-loading
+            data-request-update="filtro_productos: '#filtro', lista_productos: '#lista'"
+            class="filter-pill <?= $duracion == '9D|10D' ? 'active' : '' ?>" 
+            type="button">
+            9-10 Días
+        </button>
+        <button 
+            data-request="onFiltro"
+            data-request-data="estrellas: <?= $estrellas ?>, duracion: '11D|12D'" 
+            data-attach-loading
+            data-request-update="filtro_productos: '#filtro', lista_productos: '#lista'"
+            class="filter-pill <?= $duracion == '11D|12D' ? 'active' : '' ?>" 
+            type="button">
+            11-12 Días
+        </button>
+    </div>
+    </div>
+    <!-- Active Packages Counter -->
+    <div class="live-status">
+    <span class="status-dot"></span>
+    <span><?= count($records) ?> Paquetes listos para cotizar</span>
+</div>

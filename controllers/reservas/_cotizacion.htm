@@ -190,13 +190,31 @@
                             <th id="ru" class="right"><?= number_format($model->cotizacion['adelanto']['reserva'] / $model->nro_paxs,2) ?>*</th>
                             <th id="reserva" class="right"><?= number_format($model->cotizacion['adelanto']['reserva'],2) ?></th>
                         </tr>
-                        <tr>
-                            <th><span>COMISION</span></th>
-                            <th class="center">Por persona</th>
-                            <th class="center"><?= number_format($model->cotizacion['comision']['nro_paxs'],0) ?>*</th>
-                            <th class="right"><?= number_format($model->cotizacion['comision']['comision'] / $model->nro_paxs,2) ?>*</th>
-                            <th class="right"><?= number_format($model->cotizacion['comision']['comision'],2) ?></th>
-                        </tr>
+                        <?php if($model->user->role_id == 9): ?>
+                            <tr>
+                                <th><span data="USD<?= number_format($model->cotizacion['comision']['comision'] / $model->nro_paxs,0) ?>pp * 20% * S/3.35">COMISION (Comercial)</span></th>
+                                <th class="center">Por persona</th>
+                                <th class="center"><?= number_format($model->cotizacion['comision']['nro_paxs'],0) ?>*</th>
+                                <th class="right">S/ <?= number_format($model->comision_soles / $model->nro_paxs,2) ?>*</th>
+                                <th class="right">S/ <?= number_format($model->comision_soles,2) ?></th>
+                            </tr>    
+                        <?php elseif($model->user->role_id == 3): ?>
+                            <tr>
+                                <th><span>COMISION (Embajadores <?= $model->user->calificacion['porcentaje'] ?>% x PU4)</span></th>
+                                <th class="center">Por persona</th>
+                                <th class="center"><?= number_format($model->cotizacion['comision']['nro_paxs'],0) ?>*</th>
+                                <th class="right"><?= number_format($model->comision / $model->nro_paxs,2) ?>*</th>
+                                <th class="right"><?= number_format($model->comision,2) ?></th>
+                            </tr>    
+                        <?php else: ?>
+                            <tr>
+                                <th><span>COMISION</span></th>
+                                <th class="center">Por persona</th>
+                                <th class="center"><?= number_format($model->cotizacion['comision']['nro_paxs'],0) ?>*</th>
+                                <th class="right"><?= number_format($model->cotizacion['comision']['comision'] / $model->nro_paxs,2) ?>*</th>
+                                <th class="right"><?= number_format($model->cotizacion['comision']['comision'],2) ?></th>
+                            </tr>    
+                        <?php endif ?>
                     </tbody>
                 </table>
             </div>

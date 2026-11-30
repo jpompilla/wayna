@@ -30,6 +30,15 @@ class Plugin extends PluginBase
             $model->belongsTo['negocio'] = [
                 'soroche\Wayna\Models\Negocio'
             ];
+            $model->belongsToMany['cursos'] = [
+                'soroche\Wayna\Models\Curso',
+                'table' => 'soroche_wayna_aulas'
+            ];
+            $model->hasMany['aulas'] = [
+                'soroche\Wayna\Models\Aula'
+            ];
+            $model->addJsonable('calificacion');
+            $model->addJsonable('calculo');
         });
         
         BackendUsersController::extendFormFields(function($form, $model, $context){

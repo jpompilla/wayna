@@ -1,0 +1,197 @@
+<section class="hero-banner">
+    <div class="hero-info">
+        <div class="hero-badges">
+            <span class="badge-official">
+                <span class="material-symbols-outlined fill" style="font-size: 15px;">stars</span>
+                Programa Oficial de Embajadores
+            </span>
+            <span class="badge-id">ID Asesor: #E<?= sprintf('%04d', $formModel->id) ?> </span>
+        </div>
+        <h1 class="hero-title">Bienvenido(a), <?= $formModel->full_name ?></h1>
+        <p class="hero-status">
+            <strong>Nivel Actual:</strong> Embajador <?= ($formModel->calificacion['rango'] ? $formModel->calificacion['rango'].' Estrella(s)' : '') ?><span class="stars-inline"><?= str_repeat("★", $formModel->calificacion['rango']) ?><?= str_repeat("☆", 5-$formModel->calificacion['rango']) ?></span>
+            <span class="bullet">•</span>
+            <span>Región Activa: America Norte (Hispanos)</span>
+        </p>
+    </div>
+    <div class="hero-metrics-pill">
+        <div class="metric-block">
+            <span class="metric-label">Comisión Activa (Este Mes)</span>
+            <div class="metric-value-row">
+                <span class="metric-value-huge"><?= $formModel->calificacion['porcentaje'] ?>%</span>
+                <span class="growth-tag">
+                    <span class="material-symbols-outlined">trending_up</span> +<?= $formModel->calificacion['porcentaje'] - 2 ?>% vs inicio
+                </span>
+            </div>
+        </div>
+        <div class="metric-divider"></div>
+        <div class="metric-block">
+            <?php
+                date_default_timezone_set('America/Lima');
+                $dias =  date('t') - date('d') + 1;
+            ?>
+            <span class="metric-label">Cierre de Periodo</span>
+            <p class="metric-secondary-val"><?= $dias ?> Días restantes</p>
+            <span class="metric-subtext">Liquidación el día <?= date('t/m') ?></span>
+        </div>
+    </div>
+</section>
+
+<style>
+    /* ========================================================
+       2. CABECERA DE BIENVENIDA
+       ======================================================== */
+    
+    .hero-banner {
+      background-color: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem 2.25rem;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--outline-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .hero-badges {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .badge-official {
+      background-color: var(--primary-subtle);
+      color: var(--primary-dark);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--radius-full);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .badge-id {
+      background-color: var(--surface-high);
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-full);
+    }
+
+    .hero-title {
+      font-size: 1.95rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text-main);
+      margin: 0px;
+      line-height: 1.50;
+    }
+
+    .hero-status {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .hero-status strong {
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .hero-status .stars-inline {
+      color: var(--primary);
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .hero-status .bullet {
+      color: #c7bdb9;
+    }
+    
+    /* Métricas destacadas en cabecera */
+    
+    .hero-metrics-pill {
+      background-color: var(--surface-low);
+      border: 1px solid var(--outline-border);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1.6rem;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .metric-block {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .metric-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .metric-value-row {
+      display: flex;
+      align-items: baseline;
+      gap: 0.55rem;
+      margin-top: 0.15rem;
+    }
+
+    .metric-value-huge {
+      font-size: 2.1rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      line-height: 1;
+    }
+
+    .growth-tag {
+      background-color: var(--success-bg);
+      color: var(--success-text);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2rem;
+    }
+
+    .growth-tag .material-symbols-outlined {
+      font-size: 14px;
+    }
+
+    .metric-divider {
+      width: 1px;
+      height: 42px;
+      background-color: var(--surface-high);
+    }
+
+    .metric-secondary-val {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-top: 0.2rem;
+    }
+
+    .metric-subtext {
+      font-size: 0.73rem;
+      color: var(--text-secondary);
+    }
+    
+</style>

@@ -1,0 +1,16 @@
+<div class="progress-meta">
+    <div class="course-icon">
+        <span class="material-symbols-outlined">map</span>
+    </div>
+    <div>
+        <h4 style="font-weight: 700;">Contenido del Curso</h4>
+        <small style="color: var(--text-muted);">Progreso: <?= $aula->progreso ?>% completado</small>
+    </div>
+</div>
+<div class="progress-bar-container">
+    <?php if($aula->progreso == 100): ?>
+    <div class="progress-bar-fill" style="width:<?= $aula->progreso ?>%; background:#059669;"></div>
+    <?php else: ?>
+    <div class="progress-bar-fill" style="width:<?= $aula->progreso ?>%"></div>	
+    <?php endif ?>
+</div>

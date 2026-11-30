@@ -20,7 +20,11 @@
                             <td class='right'><span>USD <?= number_format($model->total, 2) ?></span></td>
                             <td class='right'><span>USD <?= number_format($model->totalpagos, 2) ?></span></td>
                             <td class='right'><span>USD <?= number_format($model->total - $model->totalpagos, 2) ?></span></td>
-                            <th class='right'><span>USD <?= number_format($model->comision, 2) ?></span></th>
+                            <?php if($model->user->role_id == 9): ?>
+                                <th class='right'><span>S/ <?= number_format($model->comision_soles, 2) ?></span></th>
+                            <?php else: ?>
+                                <th class='right'><span>USD <?= number_format($model->comision, 2) ?></span></th>
+                            <?php endif ?>
                         </tr>
                     </tbody>
                 </table>

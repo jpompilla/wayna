@@ -50,6 +50,12 @@ permissions:
     view_reportes_estrategicos:
         tab: 'soroche.wayna::lang.plugin.name'
         label: 'Ver Reportes Estratégicos'
+    manage_embajadores:
+        tab: 'soroche.wayna::lang.plugin.name'
+        label: 'Administrar Embajadores'
+    manage_mi_dashboard:
+        tab: 'soroche.wayna::lang.plugin.name'
+        label: 'Acceso a Dashboard de Embajador'
 navigation:
     menu-wayna:
         label: Wayna
@@ -63,14 +69,26 @@ navigation:
         icon: icon-building-o
         permissions:
             - manage_negocios
+    menu-mi-dashboard:
+        label: Dashboard
+        url: soroche/wayna/embajadores/dashboard
+        icon: icon-dashboard
+        permissions:
+            - manage_mi_dashboard
     menu-mi-negocio:
         label: 'Mi negocio'
         url: soroche/wayna/minegocio
         icon: icon-home
         permissions:
             - view_mi_negocio
+    menu-embajadores:
+        label: Embajadores
+        url: soroche/wayna/embajadores
+        icon: icon-users
+        permissions:
+            - manage_embajadores
     menu-entrenamiento:
-        label: Entrenamiento
+        label: 'Campus Virtual'
         url: soroche/wayna/entrenamientos
         icon: icon-graduation-cap
         permissions:
@@ -158,3 +176,11 @@ navigation:
                 attributes: {  }
                 permissions:
                     - view_reportes_estrategicos
+    menu-comisiones:
+        label: Comisiones
+        url: /
+        icon: icon-pie-chart
+    menu-ayuda:
+        label: Ayuda
+        url: /
+        icon: icon-support
