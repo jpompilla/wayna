@@ -1090,7 +1090,7 @@ class Reserva extends Model
             if(array_key_exists('ajustes', $this->cotizacion))
             foreach($this->cotizacion['ajustes'] as $ajuste){
                 $total += $ajuste['precio'];
-                $total4 += isset($ajuste['precio4']) ? $adicional['precio4'] : 0;
+                $total4 += isset($ajuste['precio4']) ? $ajuste['precio4'] : 0;
             }
 
             if($this->user->role_id == 9 && strtotime($this->created_at) >= strtotime('2026-09-15')){ //Rol: Comercial+
