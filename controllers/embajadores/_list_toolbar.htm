@@ -1,6 +1,24 @@
 <div data-control="toolbar">
-        <a href="<?= Backend::url('soroche/wayna/embajadores/create') ?>" class="btn btn-primary wn-icon-plus"><?= e(trans('backend::lang.form.create')) ?></a>
-            <button
+    <a href="<?= Backend::url('soroche/wayna/embajadores/create') ?>" class="btn btn-primary wn-icon-plus"><?= e(trans('backend::lang.form.create')) ?></a>
+
+    <button
+        class="btn btn-primary wn-icon-magic"
+        disabled="disabled"
+        onclick="$(this).data('request-data', {
+            checked: $('.control-list').listWidget('getChecked')
+        })"
+        data-trigger-action="enable"
+        data-trigger=".control-list input[type=checkbox]"
+        data-trigger-condition="checked"
+        data-request="onCalcularNivel"
+        data-request-confirm="Desea calcular el nivel de los embajadores seleccionados?"        
+        data-request-success="$(this).prop('disabled', true); $.wn.flashMsg({ text: 'Niveles calculados correctamente', class: 'success' });"
+        data-stripe-load-indicator
+        >
+        Calcular Nivel
+    </button>
+
+    <button
         class="btn btn-default wn-icon-trash-o"
         disabled="disabled"
         onclick="$(this).data('request-data', {

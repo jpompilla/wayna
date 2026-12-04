@@ -4,6 +4,8 @@ use Backend\Classes\Controller;
 use BackendMenu;
 use BackendAuth;
 use Soroche\Wayna\Models\Aula;
+use Backend\Models\User;
+use Dompdf\Dompdf;
 
 class Entrenamientos extends Controller
 {
@@ -65,5 +67,23 @@ class Entrenamientos extends Controller
         $aula->save();
 
         $this->vars['aula'] = $aula;
+    }
+
+    public function diploma($userId, $aulaId = null)
+    {
+        $user = User::find($userId);
+        $aula = Aula:: find($aulaId);
+        
+        $html = $this->makePartial('diploma', ['user' => $user, 'aula' => $aula]);
+
+        $dompdf = new Dompdf(array('enable_remote' => true));
+        $dompdf->loadHtml($html);
+        
+        $customPaper = [0, 0, 1080, 607.5];
+        $dompdf->setPaper($customPaper);
+
+        $dompdf->render();
+
+        return $dompdf->stream($user->fullname.' ('.(isset($aula) ? 'Diploma '.$aula->curso->nombre : 'Certificado Embajador').').pdf', array("Attachment" => false));
     }
 }

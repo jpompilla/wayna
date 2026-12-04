@@ -69,13 +69,14 @@
           <a href="<?= Backend::url('soroche/wayna/entrenamientos/preview/'.$record->id) ?>" target="_blank" style="text-decoration: none;">
           <article class="course-card">
             <div class="course-thumb-wrap">
-              <img alt="Fondo escénico de los Andes Peruanos" class="course-thumb" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4XkzX-urGeGyRpwVUyXWiE16RcM5aSccoDsqTL8P0T4JWV4s3exUrACoH1Wh23-AVKC4NXfrWSAZ-PBACIsC_AZzR_O297Xfso7fEoLY3j5RQm9bw6lyQXUYuyWZHbJCAfxzrm6ByX7cGViSB7ZPuYjN70B414pjZDhJwrN5Fe0jsWjyLRcZms86Cbw73vmI2YIag-Z-p716QLIeBxV3V3sNMuEVEMNVPFfVocnU"/>
+              <img alt="Andes" class="course-thumb" src="<?= url('/storage/app/media/'.(isset($record->curso->content['portada'])? $record->curso->content['portada'] : '')) ?>"/>
               <div class="thumb-gradient"></div>
               <div class="thumb-icon-badge">
                 <span class="material-symbols-outlined">groups</span>
               </div>
-              <span class="status-badge completed">
-              <span class="material-symbols-outlined" data-weight="fill" style="font-size:14px;">check_circle</span>Completado</span>
+              <div class="status-badge completed">
+                <span class="material-symbols-outlined" data-weight="fill" style="font-size:14px;">check_circle</span>Completado
+              </div>
               <p class="thumb-duration"><?= $record->nroUnidades ?> Unidades • <?= $record->duracion ?> horas lectivas</p>
             </div>
             <div class="course-body">
@@ -100,8 +101,9 @@
                 <div class="course-progress-bar">
                   <div class="progress-fill fill-green" style="width: 100%;"></div>
                 </div>
-                <button class="course-action-btn">
-                <span class="material-symbols-outlined" style="font-size: 16px;">download</span>Descargar Constancia</button>
+                <button class="course-action-btn" onclick="window.open('<?= Backend::url('soroche/wayna/entrenamientos/diploma/'.$user->id.'/'.$record->id) ?>', '_blank', 'noopener,noreferrer')">
+                  <span class="material-symbols-outlined" style="font-size: 16px;">download</span>Descargar Constancia
+                </button>
               </div>
             </div>
           </article>
@@ -110,10 +112,10 @@
           <a href="<?= Backend::url('soroche/wayna/entrenamientos/preview/'.$record->id) ?>" target="_blank" style="text-decoration: none;">
           <article class="course-card in-progress-border">
             <div class="course-thumb-wrap">
-              <img alt="Gestión de crisis en alta montaña" class="course-thumb" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCL2rMt02GYonbGO5N89Q-j4nMx1rZqIFUEeGwNVHCa1_2hIaYfaLzhVOpfFfSKHNjl5en9lK8D2zoqUarAhAlbMxbV51-Bjb9mNmQSjJJu6WeebS11HpQNmMUFBVDMOWbhd854NOzSpN-fZHqFjLstRbOfDI5OHD_Uc-6LKeX4Y1WLm3plIyCGoNTzmVK3CPvm5rkWlXCiP1aQu9jwRFtYMfNGCwYE0QCDkfL9Z0I"/>
+              <img alt="Andes" class="course-thumb" src="<?= url('/storage/app/media/'.(isset($record->curso->content['portada'])? $record->curso->content['portada'] : '')) ?>"/>
               <div class="thumb-gradient"></div>
               <div class="thumb-icon-badge text-primary-container">
-                <span class="material-symbols-outlined">medical_services</span>
+                <span class="material-symbols-outlined">groups</span>
               </div>
               <span class="status-badge in-progress">
               <span class="material-symbols-outlined" style="font-size:14px;">refresh</span>En Curso (<?= $record->progreso ?>%)</span>
@@ -160,12 +162,12 @@
           <a href="<?= Backend::url('soroche/wayna/entrenamientos/preview/'.$record->id) ?>" target="_blank" style="text-decoration: none;">
           <article class="course-card">
             <div class="course-thumb-wrap">
-              <img alt="Gestión de crisis en alta montaña" class="course-thumb" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCL2rMt02GYonbGO5N89Q-j4nMx1rZqIFUEeGwNVHCa1_2hIaYfaLzhVOpfFfSKHNjl5en9lK8D2zoqUarAhAlbMxbV51-Bjb9mNmQSjJJu6WeebS11HpQNmMUFBVDMOWbhd854NOzSpN-fZHqFjLstRbOfDI5OHD_Uc-6LKeX4Y1WLm3plIyCGoNTzmVK3CPvm5rkWlXCiP1aQu9jwRFtYMfNGCwYE0QCDkfL9Z0I"/>
+              <img alt="Andes" class="course-thumb" src="<?= url('/storage/app/media/'.(isset($record->curso->content['portada'])? $record->curso->content['portada'] : '')) ?>"/>
               <div class="thumb-gradient"></div>
               <div class="thumb-icon-badge text-primary-container">
-                <span class="material-symbols-outlined">medical_services</span>
+                <span class="material-symbols-outlined">groups</span>
               </div>
-              <span class="status-badge in-progress">
+              <span class="status-badge pending">
               <span class="material-symbols-outlined" style="font-size:14px;">refresh</span>Pendiente (<?= $record->progreso ?>%)</span>
               <p class="thumb-duration"><?= $record->nroUnidades ?> Unidades • <?= $record->duracion ?> horas lectivas</p>
             </div>
@@ -232,14 +234,17 @@
           </div>
         </div>
         <!-- Action Button -->
-        <button class="course-action-btn cta-primary" style="padding: 12px 16px;">
-        <span class="material-symbols-outlined" style="font-size: 18px;">picture_as_pdf</span>
-        <span>Ver y Descargar Certificado (PDF)</span>
+        <?php if($user->getProgreso() == 100 && isset($user->calificacion['entrevista']) && $user->calificacion['entrevista'] === 'Aprobado'): ?>
+        <button class="course-action-btn cta-primary" style="padding: 12px 16px;" onclick="window.open('<?= Backend::url('soroche/wayna/entrenamientos/diploma/'.$user->id) ?>', '_blank', 'noopener,noreferrer')">
+          <span class="material-symbols-outlined" style="font-size: 18px;">picture_as_pdf</span>
+          <span>Ver y Descargar Certificado (PDF)</span>
         </button>
+        <?php endif ?>
         <p class="cert-disclaimer">
-          Se habilitará la descarga tras completar <strong style="color: var(--text-on-surface);">todos los cursos</strong>.
+          Se habilitará la descarga tras completar <strong style="color: var(--text-on-surface);">todos los cursos y entrevista de evaluación</strong>.
         </p>
       </div>
+      
       <!-- CARD 2: Entrevista Final con Dirección -->
       <?php if(isset($user->calificacion) && $user->calificacion['entrevista'] == 'Aprobado'): ?>
         <div class="sidebar-card">
@@ -729,16 +734,16 @@
       backdrop-filter: blur(4px);
     }
     .status-badge.completed {
-      background: rgba(16, 185, 129, 0.2);
+      background: rgb(153 225 201);
       color: #065f46;
     }
     .status-badge.in-progress {
-      background: rgba(255, 87, 51, 0.2);
-      color: #580c00;
+      background: rgb(253 226 177);
+      color: #915a1f;
     }
     .status-badge.pending {
-      background: rgba(115, 115, 115, 0.2);
-      color: #404040;
+      background: rgb(249 171 155);
+      color: #9d000d;
     }
     .thumb-duration {
       position: absolute;
@@ -856,6 +861,7 @@
     }
     .course-action-btn:hover {
       background: var(--surface-container);
+      text-decoration: none;
     }
     .course-action-btn.cta-primary {
       background: var(--cta-grad);

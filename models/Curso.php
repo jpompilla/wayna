@@ -35,7 +35,7 @@ class Curso extends Model
     /**
      * @var array Attribute names to encode and decode using JSON.
      */
-    public $jsonable = ['contenido'];
+    public $jsonable = ['contenido', 'content'];
     
     public $belongsToMany = [
       'users' => [

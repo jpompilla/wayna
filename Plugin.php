@@ -39,6 +39,142 @@ class Plugin extends PluginBase
             ];
             $model->addJsonable('calificacion');
             $model->addJsonable('calculo');
+
+            $model->addDynamicMethod('getProgreso', function () use ($model) {
+                $progreso = 0;
+                $completados = 0;
+                $total = count($model->aulas);
+                foreach($model->aulas as $r)
+                    if($r->progreso == 100)
+                        $completados++;
+                
+                if ($total)
+                    $progreso = round($completados * 100/ $total);
+
+                return $progreso;
+            });
+
+            $model->addDynamicMethod('calcularNivel', function () use ($model) {
+                $calificacion = $model->calificacion;
+                $entrevista = (isset($calificacion['entrevista']) ? $calificacion['entrevista'] : 'Pendiente');
+                $progreso = $model->getProgreso();
+                $esFundador = (isset($calificacion['fundador']) ? $calificacion['fundador'] : 0);
+
+                //crear matriz calculo                
+                $calculo = [];
+                $fechaActual = new \DateTimeImmutable('first day of this month');
+                $fechaInicio = $fechaActual->modify('-24 months')->format('Y-m-01');
+                $fechaFin    = $fechaActual->modify('+5 months')->format('Y-m-t');
+                $estaAprobado = ($entrevista === 'Aprobado');
+                $mesEntrevista = ($estaAprobado && !empty($model->calificacion['fecha_entrevista']))
+                    ? (new \DateTimeImmutable($model->calificacion['fecha_entrevista']))->format('Y-m')
+                    : null;
+
+                $comisiones = \Db::table('soroche_wayna_reservas')
+                    ->selectRaw("DATE_FORMAT(fecha_reserva, '%Y-%m') as mes, SUM(comision) as total_comision")
+                    ->whereBetween('fecha_reserva', [$fechaInicio, $fechaFin])
+                    ->whereIn('estado', ['Confirmado', 'Abierto', 'Liquidado'])
+                    ->whereNull('deleted_at')
+                    ->where('user_id', $model->id)
+                    ->groupBy('mes')
+                    ->pluck('total_comision', 'mes')
+                    ->toArray();
+                
+                $primerMesConComision = \Db::table('soroche_wayna_reservas')
+                    ->where('comision', '>', 0)
+                    ->whereIn('estado', ['Confirmado', 'Abierto', 'Liquidado'])
+                    ->whereNull('deleted_at')
+                    ->selectRaw("MIN(DATE_FORMAT(fecha_reserva, '%Y-%m')) as primer_mes")
+                    ->value('primer_mes');
+
+                $sumarMesesAnteriores = function(\DateTimeImmutable $fechaBase, int $cantidadMeses) use ($comisiones): float {
+                    $suma = 0.0;
+                    for ($m = 1; $m <= $cantidadMeses; $m++) {
+                        $mesAnterior = $fechaBase->modify("-$m months")->format('Y-m');
+                        $suma += isset($comisiones[$mesAnterior]) ? (float) $comisiones[$mesAnterior] : 0.0;
+                    }
+                    return $suma;
+                };
+
+                // Variables de control para el rango máximo y los valores del mes actual
+                $rangoMaximoAlcanzado = 0;
+                $rangoMesActual       = 0;
+                $porcentajeMesActual  = 2;
+
+                // Recorremos desde -12 (12 meses atrás) hasta +5 (5 meses adelante)
+                for ($i = -12; $i <= 5; $i++) {
+                    $fecha = $fechaActual->modify("$i months");
+                    $mes = $fecha->format('Y-m');
+                    $comision = isset($comisiones[$mes]) ? (float) $comisiones[$mes] : 0;
+                    $certificado = ($mesEntrevista !== null && $mes >= $mesEntrevista) ? 1 : 0;
+                    $rango = 0;
+                    $porcentaje = 0;
+
+                    // Calculamos métricas históricas anteriores a este mes
+                    $suma3Meses  = $sumarMesesAnteriores($fecha, 3);
+                    $suma6Meses  = $sumarMesesAnteriores($fecha, 6);
+                    $suma12Meses = $sumarMesesAnteriores($fecha, 12);
+                    $tieneComisionAnterior = ($primerMesConComision !== null && $primerMesConComision < $mes);
+
+                    if ($certificado === 0) {
+                        $rango = 0;
+                        $porcentaje = 2;
+                    } else {
+                        if ($suma12Meses >= 12000) {
+                            $rango = 5;
+                            $porcentaje = 13;
+                        } elseif ($suma6Meses >= 3000) {
+                            $rango = 4;
+                            $porcentaje = 12;
+                        } elseif ($suma3Meses >= 700) {
+                            $rango = 3;
+                            $porcentaje = 10;
+                        } elseif ($tieneComisionAnterior) {
+                            $rango = 2;
+                            $porcentaje = 6;
+                        } else {
+                            // Certificado (1) pero sin comisiones en meses anteriores
+                            $rango = 1;
+                            $porcentaje = 4;
+                        }
+                    }
+
+                    $rangoMaximoAlcanzado = max($rangoMaximoAlcanzado, $rango);
+
+                    // Criterio Asesor Fundador: el porcentaje nunca puede ser menor que 10
+                    if ($esFundador && $porcentaje < 10) {
+                        $porcentaje = 10;
+                    }
+
+                    //Recuperarmos rango y porcentaje actual
+                    if ($i === 0) {
+                        $rangoMesActual      = $rangoMaximoAlcanzado;
+                        $porcentajeMesActual = $porcentaje;
+                    }
+
+                    $calculo[] = [
+                        'activo'    => ($i === 0) ? 1 : 0,
+                        'mes'       => $mes,
+                        'publicidad'=> 'No definido',
+                        'certificado'=> $certificado,
+                        'comision'  => $comision,
+                        'comision3M'  => $suma3Meses,
+                        'comision6M'  => $suma6Meses,
+                        'comision12M'  => $suma12Meses,
+                        'rango'     => $rangoMaximoAlcanzado,
+                        'porcentaje'=> $porcentaje
+                    ];
+                }
+
+                //trace_log($calculo);
+                $model->calculo = $calculo;
+
+                $calificacion['rango'] = $rangoMesActual;
+                $calificacion['porcentaje'] = $porcentajeMesActual;
+                
+                $model->calificacion = $calificacion;
+                $model->save();
+            });
         });
         
         BackendUsersController::extendFormFields(function($form, $model, $context){

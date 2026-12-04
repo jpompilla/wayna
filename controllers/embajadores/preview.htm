@@ -1,9 +1,11 @@
+<?php if ($this->user->hasAccess('manage_embajadores')): ?>
 <?php Block::put('breadcrumb') ?>
     <ul>
         <li><a href="<?= Backend::url('soroche/wayna/embajadores') ?>">Embajadores</a></li>
         <li><strong>Dashboard</strong></li>
     </ul>
 <?php Block::endPut() ?>
+<?php endif ?>
 
 <?php if (!$this->fatalError): ?>
 
@@ -79,7 +81,7 @@
             <?php 
                 $activo = false;
             ?>
-            <?php foreach($formModel->calculo as $m => $mes): ?>
+            <?php foreach(array_slice($formModel->calculo, 6) as $m => $mes): ?>
                 <div class="month-tile <?= $mes['activo'] ? 'current-active' : '' ?> <?= $activo ? 'future' : '' ?>">
                     <span class="month-name"><?= date('M y', strtotime($mes['mes'])) ?></span>
                     <span class="month-pct"><?= $mes['porcentaje'] ?>%</span>
@@ -112,6 +114,8 @@
                     <span class="material-symbols-outlined" style="color: #00677c;">verified</span>
                 </div>
                 <!-- Tarjeta de Certificado -->
+                 <!--?= dd($formModel->getProgreso()) ?-->
+                <?php if($formModel->getProgreso() == 100 && isset($formModel->calificacion['entrevista']) && $formModel->calificacion['entrevista'] === 'Aprobado'): ?>
                 <div class="certificate-box">
                     <div class="certificate-details">
                         <div class="cert-icon-wrap">
@@ -124,15 +128,16 @@
                         </div>
                     </div>
                     <div class="cert-actions">
-                        <button class="btn-download-cert">
+                        <button  onclick="window.open('<?= Backend::url('soroche/wayna/entrenamientos/diploma/'.$this->params[0]) ?>', '_blank', 'noopener,noreferrer')" class="btn-download-cert">
                             <span class="material-symbols-outlined" style="font-size: 16px;">download</span>
                                 Descargar Certificado (PDF)
                         </button>
-                        <button aria-label="Ver online" class="btn-icon-secondary">
+                        <!--button aria-label="Ver online" class="btn-icon-secondary">
                             <span class="material-symbols-outlined">visibility</span>
-                        </button>
+                        </button-->
                     </div>
                 </div>
+                <?php endif ?>
                 <!-- Tarjeta Entrevista Final -->
                 <div class="interview-box">
                     <div class="interview-left">
@@ -977,6 +982,7 @@
 
     .btn-download-cert:hover {
       opacity: 0.92;
+      text-decoration: none;
     }
 
     .btn-icon-secondary {

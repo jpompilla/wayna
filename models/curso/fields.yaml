@@ -108,6 +108,27 @@ fields:
         size: small
         span: left
         type: textarea
+    content:
+        span: left
+        type: nestedform
+        usePanelStyles: false
+        tab: Contenido
+        form:
+            fields:
+                portada:
+                    label: Portada
+                    type: mediafinder
+                    span: left
+                    mode: image
+                    imageWidth: 400 
+                    imageHeight: 400
+                diploma:
+                    label: Diploma
+                    type: mediafinder
+                    span: left
+                    mode: image
+                    imageWidth: 400 
+                    imageHeight: 400
     users:
         label: Colaboradores
         nameFrom: fullname

@@ -1,11 +1,35 @@
 fields:
     first_name:
-        span: left
+        span: storm
+        cssClass: col-md-3
         label: backend::lang.user.first_name
-
     last_name:
-        span: right
+        span: storm
+        cssClass: col-md-3
         label: backend::lang.user.last_name
+    calificacion[rango]:
+        label: Rango
+        span: storm
+        cssClass: col-md-3
+        readOnly: true
+        type: dropdown
+        options:
+            0: Embajador
+            1: 1 Estrella
+            2: 2 Estrellas
+            3: 3 Estrellas
+            4: 4 Estrellas
+            5: 5 Estrellas
+    calificacion[porcentaje]:
+        label: Porcentaje de comision (%)
+        span: storm
+        cssClass: col-md-3
+        readOnly: true
+        min: 0
+        max: 100
+        step: 1
+        default: 2
+        type: number
 tabs:
     defaultTab: backend::lang.user.account
     icons:
@@ -29,6 +53,16 @@ tabs:
             label: backend::lang.user.send_invite
             comment: backend::lang.user.send_invite_comment
             default: true
+
+        telefono:
+            label: Telefono (Ej. +51984987456)
+            span: left
+            type: text
+
+        calificacion[doc_identidad]:
+            label: Documento Identidad (Ej. DNI 41414141, PASS N41414141)
+            span: right
+            type: text
 
         password:
             type: password
@@ -54,25 +88,13 @@ tabs:
             usePanelStyles: false
             form:
                 fields:
-                    rango:
-                        label: Rango
-                        span: auto
-                        type: dropdown
-                        options:
-                            0: Embajador
-                            1: 1 Estrella
-                            2: 2 Estrellas
-                            3: 3 Estrellas
-                            4: 4 Estrellas
-                            5: 5 Estrellas
-                    porcentaje:
-                        label: Porcentaje de comision (%)
-                        span: auto
-                        min: 0
-                        max: 100
-                        step: 1
-                        default: 2
-                        type: number
+                    fundador:
+                        label: Embajador Fundador
+                        span: full
+                        default: 0
+                        on: Si
+                        off: No
+                        type: switch 
                     entrevista:
                         label: Entrevista
                         span: auto
@@ -108,9 +130,24 @@ tabs:
                         No definido: 0 - No definido
                         Organico : 1 - Organico
                         Publicidad+ : 2 - Publicidad+
+                certificado:
+                    type: dropdown
+                    title: 'Certificado'
+                    options:
+                        0 : En proceso
+                        1 : Certificado
                 comision:
                     type: string
                     title: 'Comision (USD)'
+                comision3M:
+                    type: string
+                    title: 'Comi 3M ($700 = 3*)'
+                comision6M:
+                    type: string
+                    title: 'Comi 6M ($3K = 4*)'
+                comision12M:
+                    type: string
+                    title: 'Comi 12M ($12K = 5*)'
                 rango:
                     type: dropdown
                     title: 'Rango (Nro Estrellas)'

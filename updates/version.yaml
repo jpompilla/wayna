@@ -75,3 +75,6 @@
 1.0.26:
     - 'Add y fill column fecha_reserva y comision_soles on soroche_wayna_reservas'
     - migration1026.php
+1.0.27:
+    - 'Add content para diploma field to table soroche_wayna_cursos'
+    - builder_table_update_soroche_wayna_cursos.php

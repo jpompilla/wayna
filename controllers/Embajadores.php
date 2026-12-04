@@ -3,6 +3,7 @@
 use Backend\Classes\Controller;
 use BackendMenu;
 use BackendAuth;
+use Backend\Models\User;
 
 class Embajadores extends Controller
 {
@@ -40,5 +41,17 @@ class Embajadores extends Controller
     public function preview($recordId){
         BackendMenu::setContext('Soroche.Wayna', 'menu-mi-dashboard');
         return $this->asExtension('FormController')->preview($recordId);
+    }
+
+    public function onCalcularNivel(){
+        //trace_log(post('checked'));
+        $users_ids = post('checked');
+        $users = User::whereIn('id', $users_ids)->get();
+        //trace_log($users);        
+        foreach($users as $user){
+            $user->calcularNivel();
+        }
+        
+        return \Flash::success('Niveles calculados correctamente');
     }
 }

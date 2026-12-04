@@ -1,0 +1,67 @@
+<html>
+<head>
+    <title><?= $user->fullname.' ('.(isset($aula) ? 'Diploma '.$aula->curso->nombre : 'Certificado Embajador').')' ?></title>
+    <meta charset="UTF-8">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+        * {
+            margin: 0;
+            padding: 0;
+        }
+        html {
+            margin: 0;
+            padding: 0;
+        }
+        @page{
+            margin: 0;
+        }
+        body {
+            font-family: 'Roboto', Arial;
+            margin: 0;
+            padding: 0;
+        }
+        .pagina{
+            page-break-after: always;
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: #aaa no-repeat center center;
+            background-size: 100% 100%;
+        }
+        .pagina:last-child{
+            page-break-after: avoid;
+        }
+        .pagina .alumno{
+            position: absolute;
+            top: 49.4%;
+            left: 39%;
+            font-size: 40px;
+            font-weight: bold;
+            width: 680px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<!-- Certificado del Programa -->
+<?php if(is_null($aula)): ?> 
+    <div class="pagina" style="background-image: url('<?= url('/storage/app/media/diplomas/bg-certificado-embajadores.jpg') ?>')">
+        <div class="alumno">
+            <span><?= $user->full_name ?></span>
+        </div>
+    </div>
+<?php else: ?>
+    <!--?= dd(url('/storage/app/media/'.$aula->curso->content["diploma"])) ?-->
+    <div class="pagina" style="background-image: url('<?= url('/storage/app/media/'.$aula->curso->content["diploma"]) ?>')">
+        <div class="alumno">
+            <span><?= $user->full_name ?></span>
+        </div>
+    </div>
+<?php endif ?>
+</body>
+</html>
