@@ -31,6 +31,7 @@ class Entrenamientos extends Controller
     {
         $user = BackendAuth::getUser();
         $query->where('user_id', $user->id);
+        $this->pageTitle = "Campus Virtual";
     }
 
     public function preview($recordId, $codigo = null)

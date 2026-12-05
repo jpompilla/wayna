@@ -39,6 +39,7 @@ class Embajadores extends Controller
     }
 
     public function preview($recordId){
+        $this->pageTitle = "Dashboard de Embajador";
         BackendMenu::setContext('Soroche.Wayna', 'menu-mi-dashboard');
         return $this->asExtension('FormController')->preview($recordId);
     }

@@ -176,11 +176,11 @@ navigation:
                 attributes: {  }
                 permissions:
                     - view_reportes_estrategicos
-    menu-comisiones:
-        label: Comisiones
-        url: /
-        icon: icon-pie-chart
-    menu-ayuda:
-        label: Ayuda
-        url: /
-        icon: icon-support
+    #menu-comisiones:
+    #    label: Comisiones
+    #    url: /
+    #    icon: icon-pie-chart
+    #menu-ayuda:
+    #    label: Ayuda
+    #    url: /
+    #    icon: icon-support

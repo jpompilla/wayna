@@ -101,9 +101,11 @@
                 <div class="course-progress-bar">
                   <div class="progress-fill fill-green" style="width: 100%;"></div>
                 </div>
+                <?php if(isset($record->curso->content['diploma']) && !empty($record->curso->content['diploma'])): ?>
                 <button class="course-action-btn" onclick="window.open('<?= Backend::url('soroche/wayna/entrenamientos/diploma/'.$user->id.'/'.$record->id) ?>', '_blank', 'noopener,noreferrer')">
                   <span class="material-symbols-outlined" style="font-size: 16px;">download</span>Descargar Constancia
                 </button>
+                <?php endif ?>
               </div>
             </div>
           </article>
