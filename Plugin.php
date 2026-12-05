@@ -54,6 +54,36 @@ class Plugin extends PluginBase
                 return $progreso;
             });
 
+            $model->addDynamicMethod('getComisionesMesActual', function () use ($model) {
+                $fechaActual = new \DateTimeImmutable('first day of this month');
+                $inicioMes   = $fechaActual->format('Y-m-01 00:00:00');
+                $finMes      = $fechaActual->format('Y-m-t 23:59:59');
+
+                return (float) \Db::table('soroche_wayna_reservas')
+                    ->where('user_id', $model->id)
+                    ->whereBetween('fecha_reserva', [$inicioMes, $finMes])
+                    ->whereIn('estado', ['Confirmado', 'Abierto', 'Liquidado'])
+                    ->whereNull('deleted_at')
+                    ->where('user_id', $model->id)
+                    ->sum('comision');
+            });
+
+            $model->addDynamicMethod('getMesActualCalculo', function () use ($model) {
+                $calculo = $model->calculo;
+
+                if (!is_array($calculo) || empty($calculo)) {
+                    return null;
+                }
+
+                foreach ($calculo as $fila) {
+                    if (!empty($fila['activo']) && (int) $fila['activo'] === 1) {
+                        return $fila;
+                    }
+                }
+
+                return null;
+            });
+
             $model->addDynamicMethod('calcularNivel', function () use ($model) {
                 $calificacion = $model->calificacion;
                 $entrevista = (isset($calificacion['entrevista']) ? $calificacion['entrevista'] : 'Pendiente');

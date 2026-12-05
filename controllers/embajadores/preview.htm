@@ -209,122 +209,135 @@
                     <span class="pill-badge">Meta Activa</span>
                 </div>
                 <!-- Transición de Nivel -->
+                <?php 
+                    $rango = $formModel->calificacion['rango'];
+                    $sgteRango = [0 =>1,1 =>2,2 =>3,3 =>4,4 =>5,5 =>5];
+                    $porcentaje = $formModel->calificacion['porcentaje'];
+                    $sgteNivel = [
+                      2 => ['porcentaje' => 4, 'meta' => 'Certificacion', 'logrado' => 'Inscrito'],
+                      4 => ['porcentaje' => 6, 'meta' => '1ra Venta', 'logrado' => 'Certificado' ],
+                      6 => ['porcentaje' => 10, 'meta' => 700, 'logrado' => 'comision12M' ],
+                      10 => ['porcentaje' => 12, 'meta' => 3000, 'logrado' => 'comision3M'],
+                      12 => ['porcentaje' => 13, 'meta' => 12000, 'logrado' => 'comision6M'],
+                      13 => ['porcentaje' => 13, 'meta' => 12000, 'logrado' => 'comision12M' ]
+                    ];
+                    $arrayActual = $formModel->getMesActualCalculo();
+                ?>
                 <div class="ranking-box">
-                    <div class="level-transition">
-                        <div class="level-col">
-                            <span class="level-label">Nivel Actual</span>
-                            <h3 class="level-name">Embajador <?= ($formModel->calificacion['rango'] ? $formModel->calificacion['rango'].' Estrella(s)' : '') ?></h3>
-                            <div class="stars-row">
-                                <?php for($i=1; $i <= $formModel->calificacion['rango']; $i++): ?>
-                                    <span class="material-symbols-outlined fill" style="font-size: 17px;">star</span>
-                                <?php endfor ?>
-                                <?php for($i=1; $i <= 5 - $formModel->calificacion['rango']; $i++): ?>
-                                    <span class="material-symbols-outlined star-empty" style="font-size: 17px;">star</span>
-                                <?php endfor ?>
-                            </div>
-                        </div>
-                        <div class="arrow-icon-col">
-                            <span class="material-symbols-outlined">arrow_forward</span>
-                        </div>
-                        <div class="level-col" style="text-align: right;">
-                            <span class="level-label next">Siguiente Nivel</span>
-                            <h3 class="level-name">Embajador <?= ($formModel->calificacion['rango'] ? ($formModel->calificacion['rango'] + 1).' Estrella(s)' : '') ?></h3>
-                            <div class="stars-row right">
-                                <?php for($i=1; $i <= $formModel->calificacion['rango']+1; $i++): ?>
-                                    <span class="material-symbols-outlined fill" style="font-size: 17px;">star</span>
-                                <?php endfor ?>
-                                <?php for($i=1; $i <= 5 - $formModel->calificacion['rango']-1; $i++): ?>
-                                    <span class="material-symbols-outlined star-empty" style="font-size: 17px;">star</span>
-                                <?php endfor ?>
-                            </div>
-                        </div>
+                  <div class="level-transition">
+                      <div class="level-col">
+                          <span class="level-label">Nivel Actual</span>
+                          <h3 class="level-name">Embajador <?= ($rango > 0 ? $rango.' Estrella(s)' : '') ?></h3>
+                          <div class="stars-row">
+                              <?php for($i=1; $i <= $rango; $i++): ?>
+                                  <span class="material-symbols-outlined fill" style="font-size: 17px;">star</span>
+                              <?php endfor ?>
+                              <?php for($i=1; $i <= 5 - $rango; $i++): ?>
+                                  <span class="material-symbols-outlined star-empty" style="font-size: 17px;">star</span>
+                              <?php endfor ?>
+                          </div>
+                      </div>
+                      <div class="arrow-icon-col">
+                          <span class="material-symbols-outlined">arrow_forward</span>
+                      </div>
+                      <div class="level-col" style="text-align: right;">
+                          <span class="level-label next">Siguiente Nivel</span>
+                          <h3 class="level-name">Embajador <?= ($sgteRango[$rango] > 0 ? $sgteRango[$rango].' Estrella(s)' : '') ?></h3>
+                          <div class="stars-row right">
+                              <?php for($i=1; $i <= $sgteRango[$rango]; $i++): ?>
+                                  <span class="material-symbols-outlined fill" style="font-size: 17px;">star</span>
+                              <?php endfor ?>
+                              <?php for($i=1; $i <= 5 - $sgteRango[$rango]; $i++): ?>
+                                  <span class="material-symbols-outlined star-empty" style="font-size: 17px;">star</span>
+                              <?php endfor ?>
+                          </div>
+                      </div>
+                  </div>
+                  <div class="commission-jump">
+                      <span>Comisión actual: <strong><?= $porcentaje ?>%</strong></span>
+                      <span class="jump-target">Siguiente escalón: <strong><?= $sgteNivel[$porcentaje]['porcentaje'] ?>%</strong></span>
+                  </div>
+                  <div class="target-progress-block">
+                    <div class="target-labels">
+                      <?php 
+                          $logrado = $meta = 0;
+                      ?>
+                      <?php if(array_key_exists($sgteNivel[$porcentaje]['logrado'], $arrayActual)): ?>
+                        <strong>USD <?= number_format($arrayActual[$sgteNivel[$porcentaje]['logrado']], 0) ?> <span style="font-weight: 400;">generados</span></strong>    
+                        <?php 
+                            $logrado = (float) $arrayActual[$sgteNivel[$porcentaje]['logrado']];
+                        ?>
+                      <?php else: ?>
+                        <strong><?= $sgteNivel[$porcentaje]['logrado'] ?></strong>    
+                      <?php endif ?>
+                      <?php if(is_string($sgteNivel[$porcentaje]['meta'])): ?>
+                        <span>Meta: <?= $sgteNivel[$porcentaje]['meta'] ?></span>    
+                      <?php elseif (is_int($sgteNivel[$porcentaje]['meta'])): ?>
+                          <span>Meta: USD <?= number_format($sgteNivel[$porcentaje]['meta'], 0) ?></span>
+                          <?php 
+                              $meta = (float) $sgteNivel[$porcentaje]['meta'];
+                          ?>
+                      <?php endif ?>
                     </div>
-                    <div class="commission-jump">
-                        <span>Comisión actual: <strong><?= $formModel->calificacion['porcentaje'] ?>%</strong></span>
-                        <span class="jump-target">Siguiente escalón: <strong>12%</strong></span>
+                    <div class="progress-bar-bg" style="height: 8px;">
+                      <div class="progress-bar-fill" style="width: <?= ($meta > 0 ? round($logrado/$meta * 100,2):0) ?>%; background: linear-gradient(90deg, var(--primary) 0%, var(--primary-dark) 100%);"></div>
                     </div>
-                <div class="target-progress-block">
-                <div class="target-labels">
-                <strong>$8,450 USD <span style="font-weight: 400;">generados</span></strong>
-                <span>Meta: $12,000 USD</span>
+                    <p class="target-hint">
+                      <span class="material-symbols-outlined" style="font-size: 14px;">flag</span>
+                        <?php if($meta > 0): ?>
+                          Faltan USD <?= number_format($meta - $logrado,0) ?> para ascender al <?= $sgteNivel[$porcentaje]['porcentaje'] ?>%    
+                        <?php else: ?>
+                          Enfocate en: <?= $sgteNivel[$porcentaje]['meta'] ?>
+                        <?php endif ?>
+                        
+                    </p>
+                  </div>
                 </div>
-                <div class="progress-bar-bg" style="height: 8px;">
-                <div class="progress-bar-fill" style="width: 70.4%; background: linear-gradient(90deg, var(--primary) 0%, var(--primary-dark) 100%);"></div>
-                </div>
-                <p class="target-hint">
-                <span class="material-symbols-outlined" style="font-size: 14px;">flag</span>
-                            Faltan sólo $3,550 USD para ascender al 18%
-                            </p>
-                </div>
-                </div>
-                <!-- Historial de cobros -->
+                <!-- Historial de comisiones -->
                 <div class="history-section">
-                <div class="history-header">
-                <span class="history-title">Comisiones Cobradas (Últimos 6 Meses)</span>
-                <span class="history-tag">Total USD</span>
-                </div>
-                <div class="history-list">
-                <div class="history-item">
-                <div class="history-month-row">
-                <span class="history-dot"></span>
-                <span>Noviembre 2023</span>
-                </div>
-                <div class="history-amount-wrap">
-                <span class="history-amount">$1,850 USD</span>
-                <span class="status-badge-settled">Liquidado</span>
-                </div>
-                </div>
-                <div class="history-item">
-                <div class="history-month-row">
-                <span class="history-dot"></span>
-                <span>Diciembre 2023</span>
-                </div>
-                <div class="history-amount-wrap">
-                <span class="history-amount">$2,400 USD</span>
-                <span class="status-badge-settled">Liquidado</span>
-                </div>
-                </div>
-                <div class="history-item">
-                <div class="history-month-row">
-                <span class="history-dot"></span>
-                <span>Enero 2024</span>
-                </div>
-                <div class="history-amount-wrap">
-                <span class="history-amount">$1,900 USD</span>
-                <span class="status-badge-settled">Liquidado</span>
-                </div>
-                </div>
-                <div class="history-item">
-                <div class="history-month-row">
-                <span class="history-dot"></span>
-                <span>Febrero 2024</span>
-                </div>
-                <div class="history-amount-wrap">
-                <span class="history-amount">$2,100 USD</span>
-                <span class="status-badge-settled">Liquidado</span>
-                </div>
-                </div>
-                <div class="history-item">
-                <div class="history-month-row">
-                <span class="history-dot"></span>
-                <span>Marzo 2024</span>
-                </div>
-                <div class="history-amount-wrap">
-                <span class="history-amount">$2,650 USD</span>
-                <span class="status-badge-settled">Liquidado</span>
-                </div>
-                </div>
-                <div class="history-item pending">
-                <div class="history-month-row">
-                <span class="history-dot"></span>
-                <strong>Abril 2024 (En curso)</strong>
-                </div>
-                <div class="history-amount-wrap">
-                <span class="history-amount">$2,950 USD</span>
-                <span class="status-badge-pending">Por Liquidar</span>
-                </div>
-                </div>
-                </div>
+                  <div class="history-header">
+                    <span class="history-title">Comisiones calculadas (Últimos 6 Meses)</span>
+                    <span class="history-tag">Total USD</span>
+                  </div>
+                  <div class="history-list">
+                    <?php
+                    $meses = [
+                      '01' => 'Enero', '02' => 'Febrero', '03' => 'Marzo', '04' => 'Abril',
+                      '05' => 'Mayo', '06' => 'Junio', '07' => 'Julio', '08' => 'Agosto',
+                      '09' => 'Septiembre', '10' => 'Octubre', '11' => 'Noviembre', '12' => 'Diciembre'
+                    ];
+                    $textoMesActual = $meses[date('m')] . ' ' . date('Y');
+                    $ultimos5Meses = array_reverse(array_slice($formModel->calculo, 7, 5));                    
+                    ?>
+                    <div class="history-item pending">
+                      <div class="history-month-row">
+                        <span class="history-dot"></span>
+                        <strong><?= $textoMesActual ?> (En curso)</strong>
+                      </div>
+                      <div class="history-amount-wrap">
+                        <span class="history-amount">USD <?= number_format($formModel->getComisionesMesActual(), 0, '.', ',') ?></span>
+                        <span class="status-badge-pending">En proceso</span>
+                      </div>
+                    </div>
+
+                  <?php foreach ($ultimos5Meses as $item): ?>
+                    <?php
+                        [$anio, $numMes] = explode('-', $item['mes']);
+                        $nombreMes = ($meses[$numMes] ?? '') . ' ' . $anio;
+                        $monto = number_format((float) $item['comision'], 0, '.', ',');
+                    ?>
+                    <div class="history-item">
+                        <div class="history-month-row">
+                            <span class="history-dot"></span>
+                            <span><?= $nombreMes ?></span>
+                        </div>
+                        <div class="history-amount-wrap">
+                            <span class="history-amount">USD <?= $monto ?></span>
+                            <span class="status-badge-settled">Confirmado</span>
+                        </div>
+                    </div>
+                  <?php endforeach ?>
+                  </div>
                 </div>
             </section>
 <!-- ================= COLUMNA 3: MÉTRICAS RÁPIDAS & HERRAMIENTAS ================= -->
