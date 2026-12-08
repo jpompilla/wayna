@@ -854,12 +854,13 @@
        ======================================================== */
     .dashboard-columns {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 1.75rem;
       align-items: start;
     }
 
     .column-card {
+      min-width: 0;
       background-color: var(--card-bg);
       border-radius: var(--radius-lg);
       padding: 1.6rem;
@@ -1456,7 +1457,7 @@
 
     .financial-duo {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 0.75rem;
     }
 
@@ -1692,11 +1693,146 @@
     /* Responsividad escritorio adaptable */
     @media (max-width: 1200px) {
       .months-grid {
-        grid-template-columns: repeat(6, 1fr);
+        grid-template-columns: repeat(6, minmax(0, 1fr));
       }
       .dashboard-columns {
         grid-template-columns: 1fr;
       }
+    }
+
+    @media (max-width: 768px) {
+      .page-container,
+      main.main-content {
+        min-width: 0;
+        width: 100%;
+      }
+
+      main.main-content {
+        padding: 1rem;
+        gap: 1rem;
+      }
+
+      .hero-banner,
+      .commissions-card,
+      .column-card {
+        min-width: 0;
+        padding: 1.25rem;
+      }
+
+      .hero-banner {
+        align-items: stretch;
+        gap: 1rem;
+      }
+
+      .hero-info {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .hero-badges {
+        flex-wrap: wrap;
+      }
+
+      .hero-title {
+        font-size: clamp(1.5rem, 6vw, 1.95rem);
+        overflow-wrap: anywhere;
+      }
+
+      .hero-status {
+        flex-wrap: wrap;
+        align-items: flex-start;
+      }
+
+      .hero-status > span:last-child {
+        flex: 1 1 100%;
+      }
+
+      .hero-metrics-pill {
+        width: 100%;
+        min-width: 0;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1rem;
+      }
+
+      .metric-block {
+        min-width: 0;
+      }
+
+      .section-header-row {
+        align-items: flex-start;
+      }
+
+      .legend-group {
+        flex-wrap: wrap;
+        gap: 0.65rem 1rem;
+      }
+
+      .months-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.5rem;
+      }
+
+      .month-tile {
+        min-width: 0;
+      }
+
+      .column-header,
+      .column-title-box {
+        min-width: 0;
+      }
+    }
+
+    @media (max-width: 480px) {
+      main.main-content {
+        padding: 0.75rem;
+      }
+
+      .hero-banner,
+      .commissions-card,
+      .column-card {
+        padding: 1rem;
+      }
+
+      .hero-badges {
+        align-items: flex-start;
+      }
+
+      .badge-official {
+        max-width: 100%;
+      }
+
+      .hero-status {
+        font-size: 0.82rem;
+      }
+
+      .hero-status .bullet {
+        display: none;
+      }
+
+      .hero-metrics-pill {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .metric-divider {
+        display: none;
+      }
+
+      .metric-value-row {
+        flex-wrap: wrap;
+      }
+
+      .section-header-row {
+        flex-direction: column;
+      }
+
+      .month-tile {
+        padding: 0.65rem 0.35rem;
+      }
+    }
+    .layout>.layout-cell.layout-container, .layout>.layout-cell .layout-container, .layout>.layout-cell.padded-container, .layout>.layout-cell .padded-container{
+      padding: 0px;
     }
 </style>
 
