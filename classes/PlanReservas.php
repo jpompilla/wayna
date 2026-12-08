@@ -375,6 +375,8 @@ class PlanReservas
         foreach ($this->reserva->vuelos as $vuelo) 
             if(array_key_exists('fecha', $vuelo))
                 $rpta .= ' - '.$vuelo['fecha'].': '.$vuelo['ruta'].' '.$vuelo['aerolinea'].' ('.$vuelo['vuelo'].') '.$vuelo['salida'].'->'.$vuelo['llegada'].PHP_EOL;
+        foreach ($this->reserva->vuelos2 as $vuelo2) 
+            $rpta .= ' - '.date('d/m/y', strtotime($vuelo2['salida'])).': '.$vuelo2['ruta'].' '.$vuelo2['aerolinea'].' ('.$vuelo2['vuelo'].') '.date('h:i', strtotime($vuelo2['salida'])).'->'.date('h:i', strtotime($vuelo2['llegada'])).PHP_EOL;
         
         return $rpta;
     }

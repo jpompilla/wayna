@@ -50,6 +50,7 @@
                             $itinerario = $reserva->itinerarioPorFecha();
                             $servicios = $reserva->serviciosPorFecha();
                             $vuelos = $reserva->vuelosPorFecha();
+                            $vuelos2 = $reserva->vuelos2PorFecha();
                         ?>
                         <!--?= dd($itinerario) ?-->
                         <?php foreach ($fechas as $fecha): ?>
@@ -73,6 +74,11 @@
                                 <?php if(array_key_exists(date('d/m/Y', strtotime($fecha)), $vuelos)): ?>
                                 <?php foreach($vuelos[date('d/m/Y', strtotime($fecha))] as $vuelo): ?>
                                     <li><i class="icon-plane"></i> <?= $vuelo['ruta'] ?> (<?= $vuelo['vuelo'] ?>) <span class="time"><?= $vuelo['salida'] ?>→<?= $vuelo['llegada'] ?></span></li>
+                                <?php endforeach ?>
+                                <?php endif ?>
+                                <?php if(array_key_exists(date('d/m/Y', strtotime($fecha)), $vuelos2)): ?>
+                                <?php foreach($vuelos2[date('d/m/Y', strtotime($fecha))] as $vuelo2): ?>
+                                    <li><i class="icon-plane"></i> <?= $vuelo2['ruta'] ?> (<?= $vuelo2['vuelo'] ?>) <span class="time"><?= date('h:i', strtotime($vuelo2['salida'])) ?>→<?= date('h:i', strtotime($vuelo2['llegada'])) ?></span></li>
                                 <?php endforeach ?>
                                 <?php endif ?>
                                 </ul>

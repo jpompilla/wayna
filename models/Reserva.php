@@ -536,6 +536,12 @@ class Reserva extends Model
             $rpta[$item['fecha']][] = $item;
         return $rpta;
     }
+    public function vuelos2PorFecha(){
+        $rpta = [];
+        foreach($this->vuelos2 as $item)
+            $rpta[date('d/m/Y', strtotime($item['salida']))][] = $item;
+        return $rpta;
+    }
 
     public function trenesPorFecha(){
         $rpta = [];
