@@ -1,4 +1,4 @@
-<?php if ($this->user->hasAccess('manage_embajadores')): ?>
+<?php if ($this->user->hasAccess('manage_embajadores') || $this->user->hasAccess('view_embajadores')): ?>
 <?php Block::put('breadcrumb') ?>
     <ul>
         <li><a href="<?= Backend::url('soroche/wayna/embajadores') ?>">Embajadores</a></li>
@@ -1833,6 +1833,10 @@
     }
     .layout>.layout-cell.layout-container, .layout>.layout-cell .layout-container, .layout>.layout-cell.padded-container, .layout>.layout-cell .padded-container{
       padding: 0px;
+    }
+
+    .control-breadcrumb{
+      margin: 0px;
     }
 </style>
 

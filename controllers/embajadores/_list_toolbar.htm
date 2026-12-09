@@ -1,4 +1,5 @@
 <div data-control="toolbar">
+    <?php if ($this->user->hasAccess('manage_embajadores')): ?>
     <a href="<?= Backend::url('soroche/wayna/embajadores/create') ?>" class="btn btn-primary wn-icon-plus"><?= e(trans('backend::lang.form.create')) ?></a>
 
     <button
@@ -33,4 +34,5 @@
         data-stripe-load-indicator>
         <?= e(trans('backend::lang.list.delete_selected')) ?>
     </button>
+    <?php endif ?>
 </div>

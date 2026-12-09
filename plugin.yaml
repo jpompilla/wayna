@@ -53,6 +53,9 @@ permissions:
     manage_embajadores:
         tab: 'soroche.wayna::lang.plugin.name'
         label: 'Administrar Embajadores'
+    view_embajadores:
+        tab: 'soroche.wayna::lang.plugin.name'
+        label: 'Ver Embajadores'
     manage_mi_dashboard:
         tab: 'soroche.wayna::lang.plugin.name'
         label: 'Acceso a Dashboard de Embajador'
@@ -87,6 +90,7 @@ navigation:
         icon: icon-users
         permissions:
             - manage_embajadores
+            - view_embajadores
     menu-entrenamiento:
         label: 'Campus Virtual'
         url: soroche/wayna/entrenamientos

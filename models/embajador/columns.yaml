@@ -9,10 +9,6 @@ columns:
         searchable: true
         type: text
 
-    #calificacion[fundador]:
-    #    label: Fundador
-    #    type: partial
-
     _campus:
         label: Campus Virtual
         type: partial
@@ -24,6 +20,7 @@ columns:
     _rango:
         label: Rango
         type: partial
+    
     calificacion[porcentaje]:
         label: Porcentaje
         type: text
@@ -33,6 +30,6 @@ columns:
         label: Ultimo ingreso
         type: datetime
 
-    #created_at:
-    #    label: backend::lang.user.created_at
-    #    type: datetime
+    _actions:
+        label: Acciones
+        type: partial
