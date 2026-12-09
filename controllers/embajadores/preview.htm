@@ -180,14 +180,14 @@
                                         <span class="material-symbols-outlined" style="font-size: 15px;">check</span> 100%
                                     </span>    
                                 <?php else: ?>
-                                    <span class="course-pct in-progress"><?= $aula->progreso ?>%</span>            
+                                    <span class="course-pct in-progress"><?= number_format($aula->progreso, 0) ?>%</span>            
                                 <?php endif ?>
                             </div>
                             <div class="progress-bar-bg">
                                 <?php if($aula->progreso == 100): ?>
                                     <div class="progress-bar-fill success"></div>
                                 <?php else: ?>
-                                    <div class="progress-bar-fill accent" style="width:<?= $aula->progreso ?>%;"></div>
+                                    <div class="progress-bar-fill accent" style="width:<?= round($aula->progreso,0) ?>%;"></div>
                                 <?php endif ?>
                             </div>
                         </div>
