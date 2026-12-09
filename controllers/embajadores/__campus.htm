@@ -1,0 +1,9 @@
+<?php 
+    $total = count($record->aulas);
+    $progreso = $record->getProgreso();
+    $completados = round($total * $progreso / 100);
+?>
+<span style="font-size:11px"></span><strong><?= $progreso ?>%</strong> (<?= $completados ?> de <?= $total ?> completados)
+<div style="width:100%;height:10px;background:#e5e2e1;border-radius:9999px;overflow:hidden;">
+    <div style="width:<?= $progreso ?>%;height:100%;background:linear-gradient(135deg, #b72301 0%, #ff5733 100%);border-radius:9999px;"></div>
+</div>

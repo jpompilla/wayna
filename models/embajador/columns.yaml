@@ -3,47 +3,36 @@ columns:
         label: backend::lang.user.full_name
         select: concat(first_name, ' ', last_name)
         searchable: true
-
+        type: text
     login:
-        label: backend::lang.user.login
+        label: Login
         searchable: true
-        width: 15%
+        type: text
 
-    email:
-        label: backend::lang.user.email
-        searchable: true
+    #calificacion[fundador]:
+    #    label: Fundador
+    #    type: partial
 
-    role:
-        label: backend::lang.user.role.name
-        relation: role
-        select: name
-        sortable: true
-        searchable: true
+    _campus:
+        label: Campus Virtual
+        type: partial
+
+    _entrevista:
+        label: Entrevista
+        type: partial
+
+    _rango:
+        label: Rango
+        type: partial
+    calificacion[porcentaje]:
+        label: Porcentaje
+        type: text
+        format: "%s%%"
 
     last_login:
-        label: backend::lang.user.last_login
-        searchable: true
+        label: Ultimo ingreso
         type: datetime
 
-    created_at:
-        label: backend::lang.user.created_at
-        searchable: true
-        invisible: true
-        type: datetime
-
-    updated_at:
-        label: backend::lang.user.updated_at
-        searchable: true
-        invisible: true
-        type: datetime
-
-    deleted_at:
-        label: backend::lang.user.deleted_at
-        searchable: true
-        invisible: true
-        type: datetime
-
-    is_activated:
-        label: backend::lang.user.activated
-        invisible: true
-        type: switch
+    #created_at:
+    #    label: backend::lang.user.created_at
+    #    type: datetime

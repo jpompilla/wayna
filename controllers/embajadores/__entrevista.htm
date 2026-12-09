@@ -1,0 +1,15 @@
+<?php
+    $calificacion = $record->calificacion ?: [];
+    $estado = $calificacion['entrevista'] ?? 'Pendiente';
+    $fechaEntrevista = $calificacion['fecha_entrevista'] ?? null;
+    $timestamp = $fechaEntrevista ? strtotime($fechaEntrevista) : false;
+    $estadoClase = $estado === 'Aprobado' ? 'success' : ($estado === 'Pendiente' ? 'pending' : 'neutral');
+?>
+<div style="flex:none;text-align:center;">
+    <span style="display:inline-block;padding:3px 8px;border-radius:6px;font-size:11px;font-weight:700;background:<?= $estadoClase === 'success' ? '#d1fae5' : ($estadoClase === 'pending' ? '#fee2e2' : '#e5e7eb') ?>;color:<?= $estadoClase === 'success' ? '#047857' : ($estadoClase === 'pending' ? '#b42318' : '#475569') ?>;">
+        <?= e($estado) ?>
+    </span>
+    <span style="display:block;margin-top:3px;font-size:11px;color:#746d6b;">
+        <?= $timestamp !== false ? date('d/m/Y', $timestamp) : ($fechaEntrevista ? 'Fecha no válida' : 'Por programar') ?>
+    </span>
+</div>

@@ -1,0 +1,15 @@
+<?php
+    $calificacion = $record->calificacion ?: [];
+    $rango = max(0, min(5, (int) ($calificacion['rango'] ?? 0)));
+?>
+<div>
+<?php if($rango == 0): ?>
+    <div><strong>Embajador</strong></div>
+<?php else: ?>
+    <div><strong style="display:block;"><?= $rango ?> Estrella(s)</strong></div>
+<?php endif ?>
+    <span aria-label="<?= $rango ?> de 5 estrellas" style="color:#ff5733;font-size:16px;letter-spacing:4px;white-space:nowrap;">
+        <?php for ($estrella = 1; $estrella <= 5; $estrella++): ?><?= $estrella <= $rango ? '★' : '☆' ?><?php endfor ?>
+    </span>
+</div>
+
