@@ -300,13 +300,43 @@ tabs:
                             type: repeater
                             tab: Briefing (PPTs)
                             span: full
-                            mode: grid
                             prompt: Agregrar Imagen
                             form:
                                 fields:
                                     image:
                                         type: mediafinder
-                                        span: auto
+                                        span: left
                                         mode: image
-                                        imageWidth: 160 
-                                        imageHeight: 90
+                                        imageWidth: 900 
+                                        imageHeight: 500
+                                    eventos:
+                                        label: Eventos sobre la diapositiva
+                                        type: repeater
+                                        span: right
+                                        prompt: Agregar evento
+                                        form:
+                                            fields:
+                                                tipo:
+                                                    label: Tipo de evento
+                                                    type: dropdown
+                                                    options:
+                                                        vuelo: Vuelo
+                                                        tren: Tren
+                                                        entrada: Entrada
+                                                indice:
+                                                    label: Número de evento de este tipo en el día
+                                                    type: number
+                                                    default: 1
+                                                    min: 1
+                                                x:
+                                                    label: Posición horizontal (%) - centro
+                                                    type: number
+                                                    default: 50
+                                                    min: 0
+                                                    max: 100
+                                                y:
+                                                    label: Posición vertical (%) - centro
+                                                    type: number
+                                                    default: 35
+                                                    min: 0
+                                                    max: 100
