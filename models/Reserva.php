@@ -438,8 +438,6 @@ class Reserva extends Model
     public function beforeSave(){        
         $user = BackendAuth::getUser();
 
-        //trace_log($this->original['estado'].' -> '.$this->estado);
-        
         if(!$this->exists){ //CREATE
             if(!$this->negocio_id)
                 $this->negocio_id = $user->negocio_id;
@@ -1099,10 +1097,10 @@ class Reserva extends Model
                 $total4 += isset($ajuste['precio4']) ? $ajuste['precio4'] : 0;
             }
 
-            if($this->user->role_id == 9 && strtotime($this->created_at) >= strtotime('2026-09-15')){ //Rol: Comercial+
+            if($this->user->role_id == 9 && (!isset($this->created_at) || strtotime($this->created_at) >= strtotime('2026-09-15'))){ //Rol: Comercial+
                 $comision = $this->cotizacion['comision']['comision'] * 0.2;
                 $comision_soles = $comision * 3.35;
-            } elseif($this->user->role_id == 3 && strtotime($this->created_at) >= strtotime('2026-11-01')){ //Rol: Embajadores+
+            } elseif($this->user->role_id == 3 && (!isset($this->created_at) || strtotime($this->created_at) >= strtotime('2026-11-01'))){ //Rol: Embajadores+
                 if($this->estado == 'Cotizacion' && count($this->pagos) == 0)
                     $comision = $total4 * $this->user->calificacion['porcentaje'] / 100;
             }
