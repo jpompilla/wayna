@@ -1094,15 +1094,17 @@ class Reserva extends Model
             if(array_key_exists('ajustes', $this->cotizacion))
             foreach($this->cotizacion['ajustes'] as $ajuste){
                 $total += $ajuste['precio'];
-                $total4 += isset($ajuste['precio4']) ? $ajuste['precio4'] : 0;
+                $total4 += (isset($ajuste['precio4']) && $ajuste['precio4'] < 0) ? $ajuste['precio4'] : 0; //Ajustes se incluye en caso de descuentos
             }
 
             if($this->user->role_id == 9 && (!isset($this->created_at) || strtotime($this->created_at) >= strtotime('2026-09-15'))){ //Rol: Comercial+
                 $comision = $this->cotizacion['comision']['comision'] * 0.2;
                 $comision_soles = $comision * 3.35;
             } elseif($this->user->role_id == 3 && (!isset($this->created_at) || strtotime($this->created_at) >= strtotime('2026-11-01'))){ //Rol: Embajadores+
-                if($this->estado == 'Cotizacion' && count($this->pagos) == 0)
+                if($this->estado == 'Cotizacion' && count($this->pagos) == 0){ // Para cuando clientes piden más servicios a operaciones
                     $comision = $total4 * $this->user->calificacion['porcentaje'] / 100;
+                    $comision += $this->cotizacion['ajuste']['comision'];
+                }
             }
             else
                 $comision = $this->cotizacion['comision']['comision'];
