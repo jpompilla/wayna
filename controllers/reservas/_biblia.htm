@@ -78,7 +78,7 @@
                                 <?php endif ?>
                                 <?php if(array_key_exists(date('d/m/Y', strtotime($fecha)), $vuelos2)): ?>
                                 <?php foreach($vuelos2[date('d/m/Y', strtotime($fecha))] as $vuelo2): ?>
-                                    <li><i class="icon-plane"></i> <?= $vuelo2['ruta'] ?> (<?= $vuelo2['vuelo'] ?>) <span class="time"><?= date('h:i', strtotime($vuelo2['salida'])) ?>→<?= date('h:i', strtotime($vuelo2['llegada'])) ?></span></li>
+                                    <li><i class="icon-plane"></i> <?= $vuelo2['ruta'] ?> (<?= $vuelo2['vuelo'] ?>) <span class="time"><?= date('H:i', strtotime($vuelo2['salida'])) ?>→<?= date('H:i', strtotime($vuelo2['llegada'])) ?></span></li>
                                 <?php endforeach ?>
                                 <?php endif ?>
                                 </ul>

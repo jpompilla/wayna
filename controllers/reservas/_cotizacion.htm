@@ -190,6 +190,7 @@
                             <th id="ru" class="right"><?= number_format($model->cotizacion['adelanto']['reserva'] / $model->nro_paxs,2) ?>*</th>
                             <th id="reserva" class="right"><?= number_format($model->cotizacion['adelanto']['reserva'],2) ?></th>
                         </tr>
+
                         <?php if($model->user->role_id == 9): ?>
                             <tr>
                                 <th><span data="USD<?= number_format($model->cotizacion['comision']['comision'] / $model->nro_paxs,0) ?>pp * 20% * S/3.35">COMISION (Comercial)</span></th>
@@ -198,7 +199,7 @@
                                 <th class="right">S/ <?= number_format($model->comision_soles / $model->nro_paxs,2) ?>*</th>
                                 <th class="right">S/ <?= number_format($model->comision_soles,2) ?></th>
                             </tr>    
-                        <?php elseif($model->user->role_id == 3 && strtotime($this->created_at) >= strtotime('2026-11-01')): ?>
+                        <?php elseif($model->user->role_id == 3 && strtotime($model->created_at) >= strtotime('2026-11-01')): ?>
                             <tr>
                                 <th><span>COMISION (Embajadores <?= $model->user->calificacion['porcentaje'] ?>% x PU4)</span></th>
                                 <th class="center">Por persona</th>
