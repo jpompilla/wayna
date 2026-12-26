@@ -106,8 +106,7 @@ class Reserva extends Model
         
         foreach ($this->plan as $t => $tipoItem)        
             foreach ($tipoItem['proveedores'] as $p => $proveedorItem)
-                #if(mb_substr($proveedorItem['nombre'], 5) == 'Peru Rail' || mb_substr($proveedorItem['nombre'], 5) == 'CONSETUR')
-                if(mb_substr($proveedorItem['nombre'], 5) == 'Peru Rail')
+                if (mb_stripos(mb_substr($proveedorItem['nombre'], 5), 'rail') !== false)
                     foreach ($proveedorItem['servicios'] as $s => $servicioItem)
                         $rpta[] = [
                             'fecha' => $servicioItem['fecha'],
