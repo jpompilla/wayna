@@ -106,8 +106,7 @@ class Reserva extends Model
         
         foreach ($this->plan as $t => $tipoItem)        
             foreach ($tipoItem['proveedores'] as $p => $proveedorItem)
-                #if(mb_substr($proveedorItem['nombre'], 5) == 'Peru Rail' || mb_substr($proveedorItem['nombre'], 5) == 'CONSETUR')
-                if(mb_substr($proveedorItem['nombre'], 5) == 'Peru Rail')
+                if (mb_stripos(mb_substr($proveedorItem['nombre'], 5), 'rail') !== false)
                     foreach ($proveedorItem['servicios'] as $s => $servicioItem)
                         $rpta[] = [
                             'fecha' => $servicioItem['fecha'],
@@ -159,6 +158,64 @@ class Reserva extends Model
     }
     public function getBrochureAttribute(){
         $rpta = [];
+        $adicionalesPorFecha = [];
+        $normalizarFecha = function ($fecha) {
+            if (empty($fecha))
+                return null;
+
+            if (preg_match('/^(\d{2})\/(\d{2})\/(\d{4})$/', (string) $fecha, $partes))
+                return $partes[3].'-'.$partes[2].'-'.$partes[1];
+
+            $timestamp = strtotime($fecha);
+            return $timestamp === false ? null : date('Y-m-d', $timestamp);
+        };
+        $hotelesPorFecha = [];
+
+        foreach($this->items as $item){
+            if(($item['_group'] ?? null) !== 'adicional' || empty($item['actividad']))
+                continue;
+
+            $actividad = Servicio::find($item['actividad']);
+            $fecha = $normalizarFecha($item['fecha'] ?? null);
+            if(!$actividad || !$fecha || !in_array($actividad->tipo, ['Bono', 'Otro'], true))
+                continue;
+
+            $adicionalesPorFecha[$fecha][] = $actividad;
+        }
+
+        foreach($this->plan ?? [] as $tipoItem){
+            if(mb_substr($tipoItem['nombre'] ?? '', 5) !== 'Alojamiento')
+                continue;
+
+            foreach($tipoItem['proveedores'] ?? [] as $proveedor){
+                $serviciosProveedor = $proveedor['servicios'] ?? [];
+                $primerServicio = is_array($serviciosProveedor) ? reset($serviciosProveedor) : false;
+                if(!is_array($primerServicio) || empty($primerServicio['concepto']))
+                    continue;
+
+                $servicioHotel = Servicio::find($primerServicio['concepto']);
+                $hotel = $servicioHotel?->negocio;
+                if(!$servicioHotel || !$hotel)
+                    continue;
+
+                $hotelEstrellas = 0;
+                if(preg_match('/\d+/', (string) ($hotel->categoria ?? ''), $coincidencias))
+                    $hotelEstrellas = (int) $coincidencias[0];
+
+                $datosHotel = [
+                    'hotel' => $hotel,
+                    'hotel_nombre' => $hotel->nombre,
+                    'hotel_estrellas' => $hotelEstrellas,
+                    'hotel_lugar' => $servicioHotel->lugar?->nombre ?? '',
+                ];
+
+                foreach($proveedor['fechas'] ?? [] as $fechaHotel){
+                    $fecha = $normalizarFecha($fechaHotel);
+                    if($fecha && !isset($hotelesPorFecha[$fecha]))
+                        $hotelesPorFecha[$fecha] = $datosHotel;
+                }
+            }
+        }
 
         foreach($this->items as $i => $item){
             if($item['_group'] == 'paquete'){
@@ -168,19 +225,36 @@ class Reserva extends Model
                 $rpta[$i]['fecha'] = $item['fecha'];
                 
                 $rpta[$i]['tour'] = Servicio::find($item['tour']);
-                
-                if(isset($item['hotel']) && !empty($item['hotel'])){
-                    $itemHotel = Servicio::find($item['hotel']);
-                    $servicio = Servicio::find($itemHotel?->items[0]['servicio']);
-                    $rpta[$i]['hotel_nombre'] = $itemHotel['nombre'];
-                    $patron = '/(?:(\d+).*?)?\(([^)]+)\)/';
-                    preg_match($patron, $itemHotel['nombre'], $m);
-                    $rpta[$i]['hotel_estrellas'] = (empty($m[1]) ? 0 : (int)$m[1]);
-                    $rpta[$i]['hotel_lugar'] = $m[2] ?? '';
-                    $rpta[$i]['hotel'] = $servicio?->negocio;
+                $fecha = $normalizarFecha($item['fecha'] ?? null);
+                $rpta[$i]['adicionales'] = $fecha ? ($adicionalesPorFecha[$fecha] ?? []) : [];
+                $diapos = $rpta[$i]['tour']?->page_content['diapos'] ?? [];
+                $rpta[$i]['diapos'] = is_array($diapos) ? $diapos : [];
+                foreach($rpta[$i]['adicionales'] as $actividad){
+                    $diaposAdicionales = $actividad->page_content['diapos'] ?? [];
+                    if(is_array($diaposAdicionales))
+                        foreach($diaposAdicionales as $diapoAdicional){
+                            if(!is_array($diapoAdicional))
+                                continue;
+
+                            $diapoAdicional['_es_adicional'] = true;
+                            $rpta[$i]['diapos'][] = $diapoAdicional;
+                        }
                 }
-                else
-                    $rpta[$i]['hotel'] = null;
+                
+                $datosHotel = $hotelesPorFecha[$fecha] ?? [];
+                $hotelUbicacion = '';
+                if(!empty($item['hotel'])){
+                    $hotelItinerario = Servicio::find($item['hotel']);
+                    if($hotelItinerario && preg_match('/(?:(\d+).*?)?\(([^)]+)\)/', $hotelItinerario->nombre, $coincidencias))
+                        $hotelUbicacion = trim($coincidencias[2] ?? '');
+                }
+
+                $rpta[$i]['hotel'] = $datosHotel['hotel'] ?? null;
+                $rpta[$i]['hotel_nombre'] = $datosHotel['hotel_nombre'] ?? null;
+                $rpta[$i]['hotel_estrellas'] = $datosHotel['hotel_estrellas'] ?? 0;
+                $rpta[$i]['hotel_lugar'] = $hotelUbicacion !== ''
+                    ? $hotelUbicacion
+                    : ($datosHotel['hotel_lugar'] ?? '');
             }
         }
 

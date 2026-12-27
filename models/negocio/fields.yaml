@@ -164,4 +164,39 @@ tabs:
             type: richeditor
             size: huge
             tab: Multimedia
-            
+        content:
+            span: full
+            type: nestedform
+            usePanelStyles: false
+            tab: Contenido
+            form:
+                fields:
+                    brochure:
+                        label: Brochure PDF
+                        type: mediafinder
+                        span: left
+                        mode: image
+                        imageWidth: 400 
+                        imageHeight: 400
+                    logo2:                    
+                        label: Logo Briefing (PPTs)
+                        type: mediafinder
+                        span: right
+                        mode: image
+                        imageWidth: 400 
+                        imageHeight: 400
+                    briefing:                    
+                        label: Briefing (PPTs)
+                        type: repeater
+                        span: right
+                        mode: grid
+                        columns: 2
+                        prompt: Agregrar Imagen
+                        form:
+                            fields:
+                                image:
+                                    type: mediafinder
+                                    span: auto
+                                    mode: image
+                                    imageWidth: 160 
+                                    imageHeight: 90

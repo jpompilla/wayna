@@ -1,26 +1,23 @@
 <html>
 <head>
-    <title><?= $reserva->name ?></title>
+    <title><?= e($reserva->name) ?></title>
     <meta charset="UTF-8">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap');
         * {
             margin: 0;
             padding: 0;
+            box-sizing: border-box;
         }
-        html {
+        html, body {
             margin: 0;
             padding: 0;
+            font-family: 'Roboto', Arial, sans-serif;
         }
-        @page{
+        @page {
             margin: 0;
         }
-        body {
-            font-family: 'Roboto', Arial;
-            margin: 0;
-            padding: 0;
-        }
-        .pagina{
+        .pagina {
             page-break-after: always;
             position: absolute;
             top: 0;
@@ -33,154 +30,391 @@
             background: #aaa no-repeat center center;
             background-size: 100% 100%;
         }
-        .pagina:last-child{
+        .pagina:last-child {
             page-break-after: avoid;
         }
-        .portada{
+        .portada .logo {
+            position: absolute;
+            top: 25%;
+            left: 3%;
+            width: 400px;
+            height: 400px;
+            object-fit: contain;
+        }
+        .portada .datos {
+            position: absolute;
+            left: 53%;
+            top: 63%;
+            width: 34%;
             color: #fff;
         }
-            .portada .title{
-                position: absolute;
-                top: 70.5%;
-                left: 50%;
-                transform: translate(-50%, -50%);
-                text-align: center;
-            }
-            .portada .title h1{
-                font-size: 28px;
-                font-weight: 300;
-                margin-bottom: 15px;
-                color: #000;
-                padding: 5px 0px 5px 10px;
-                line-height: 1;
-                border-radius: 50%;
-            }
-            .portada .title h1 span{
-                font-weight: 900;
-                border-radius: 50%;
-            }
-            .portada .title h2{
-                font-size: 26px;
-                font-weight: 900;
-            }
-        .diapo .fecha{
-            position: absolute;            
-            border-radius: 10px;
-            background-color: #dd4220;
+        .portada .dias {
+            display: block;
+            width: 80%;
+            margin: 0 auto 12px;
+            padding: 5px 10px;
+            border-radius: 25px;
+            background: #fff;
+            color: #262323;
             text-align: center;
-            border: 1px solid #dd4220;
-            overflow: hidden;
+            font-size: 30px;
+            line-height: 1.1;
         }
-            .diapo .fecha .dia{
-                display: block;
-                font-size: 30px;
-                font-weight: 900;                
-                color: #fff;
-                text-align: center;
+        .portada .dias strong {
+            font-weight: 900;
+        }
+        .portada .rango {
+            margin-left: 17%;
+            font-size: 17px;
+            font-weight: 700;
+        }
+        .portada .rango strong {
+            display: inline;
+            margin-right: 5px;
+            padding: 0 10px;
+            border-radius: 5px;
+            background: #dd4220;
+            color: #fff;
+        }
+        .diapo .encabezado {
+            position: absolute;
+            top: 3.4%;
+            left: 5.6%;
+            width: 88%;
+            color: #262323;
+        }
+        .diapo .fecha {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 17%;
+            text-align: center;
+        }
+        .diapo .fecha .dia {
+            display: block;
+            padding: 0px 8px;
+            border-radius: 7px;
+            background: #dd4220;
+            color: #fff;
+            font-size: 44px;
+            font-weight: 900;
+            line-height: 1.2;
+        }
+        .diapo .fecha .completo {
+            display: block;
+            margin-top: 0px;
+            font-size: 20px;
+            line-height: 1.1;
+        }
+
+        .diapo .evento {
+            position: absolute;
             
-            }
-            .diapo .fecha .completo{
-                display: block;
-                font-size: 15px;
-                font-weight: 700;
-                padding: 4px 10px 5px 10px;
-                color: #111;
-                background-color: #fff;
-            }
-            .diapo .d{
-                top: 5%;
-                right: 5.5%;
-            }
-            .diapo .i{
-                top: 5%;
-                left: 6.8%;
-            }
+            border-radius: 6px;
+            background: #242323;
+            color: #fff;            
+            line-height: 0.9;
+            transform: translate(-50%, -50%);
+        }
+        .diapo .evento .tipo {
+            display: block;
+            font-size: 18px;
+            font-weight: 700;
+        }
+        .diapo .evento .detalle {
+            display: block;
+            margin-top: 3px;
+            font-size: 14px;
+        }
+        .diapo .evento .hora {
+            display: block;
+            margin-top: 2px;
+            font-size: 20px;
+            font-weight: 900;
+        }
+        .diapo .vuelo {
+            padding-left: 25px;
+        }
+        .diapo .vuelo::after {
+            content: none;
+        }
+        .diapo .evento .icono {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 18px;
+        }
+        .diapo .vuelo .tipo {
+            font-size: 15px;
+        }
+        .diapo .evento-entrada {
+            min-width: 0;
+            padding: 3px 8px;
+            border-radius: 5px;
+            background: #dd4220;
+            font-size: 16px;
+            font-weight: 900;
+        }
+        .diapo .evento-hora {
+            min-width: 0;
+            padding: 3px 8px;
+            background: #242323;
+            font-size: 16px;
+            font-weight: 900;
+        }
+        .sin-diapo {
+            padding: 8%;
+            color: #262323;
+            font-size: 24px;
+        }
+        .hotel .nombre {
+            position: absolute;
+            right: 5%;
+            bottom: 5%;
+            padding: 6px 12px;
+            border-radius: 5px;
+            background: #242323;
+            color: #fff;
+            font-size: 18px;
+            font-weight: 700;
+        }
     </style>
 </head>
 <body>
-
-    <div class="pagina portada" style="background-image: url('<?= url('/storage/app/media/bg-portada-h.jpg') ?>')">
-        <div class="title">
-            <h1><span><?= $reserva->nroDias ?> días</span> inolvidables</h1>
-            <h2><?= $reserva->fechasEnTexto ?></h2>
+    <?php
+        $meses = [1 => 'Enero', 2 => 'Febrero', 3 => 'Marzo', 4 => 'Abril', 5 => 'Mayo', 6 => 'Junio', 7 => 'Julio', 8 => 'Agosto', 9 => 'Setiembre', 10 => 'Octubre', 11 => 'Noviembre', 12 => 'Diciembre'];
+        $diasEspanol = ['Monday' => 'Lunes', 'Tuesday' => 'Martes', 'Wednesday' => 'Miércoles', 'Thursday' => 'Jueves', 'Friday' => 'Viernes', 'Saturday' => 'Sábado', 'Sunday' => 'Domingo'];
+        $fechaNormalizada = function ($fecha) {
+            if (empty($fecha))
+                return null;
+            if (preg_match('/^\d{2}\/\d{2}\/\d{4}$/', (string) $fecha))
+                return $fecha;
+            $timestamp = strtotime($fecha);
+            return $timestamp === false ? null : date('d/m/Y', $timestamp);
+        };
+        $horaEnTexto = function ($hora) {
+            if (empty($hora))
+                return 'Pendiente';
+            if (preg_match('/^\d{1,2}:\d{2}$/', (string) $hora))
+                return $hora;
+            $timestamp = strtotime($hora);
+            return $timestamp === false ? $hora : date('H:i', $timestamp);
+        };
+        $horaEnMinutos = function ($hora) {
+            if (empty($hora))
+                return null;
+            $hora = trim((string) $hora);
+            if (preg_match('/^(\d{1,2}):(\d{2})(?::\d{2})?$/', $hora, $coincidencias)) {
+                $horas = (int) $coincidencias[1];
+                $minutos = (int) $coincidencias[2];
+                return $horas < 24 && $minutos < 60 ? $horas * 60 + $minutos : null;
+            }
+            $timestamp = strtotime($hora);
+            return $timestamp === false ? null : (int) date('G', $timestamp) * 60 + (int) date('i', $timestamp);
+        };
+        $horaEnFormato12Horas = function ($minutos) {
+            $minutos = (($minutos % 1440) + 1440) % 1440;
+            $horas = (int) floor($minutos / 60);
+            return ($horas % 12 ?: 12).':'.str_pad((string) ($minutos % 60), 2, '0', STR_PAD_LEFT).($horas >= 12 ? 'pm' : 'am');
+        };
+        $fechaEnTexto = function ($fecha) use ($fechaNormalizada, $meses, $diasEspanol) {
+            $fecha = $fechaNormalizada($fecha);
+            if (!$fecha)
+                return '';
+            $timestamp = strtotime(str_replace('/', '-', $fecha));
+            return $diasEspanol[date('l', $timestamp)].' '.date('d', $timestamp).' '.$meses[(int) date('n', $timestamp)].' '.date('Y', $timestamp);
+        };
+        $logo = url('/storage/app/media'.$reserva->user?->negocio?->content['logo2']);
+    ?>
+    
+    <div class="pagina portada" style="background-image: url('<?= url('/storage/app/media/briefings/bg-portada.jpg') ?>')">
+        <?php if ($logo): ?>
+            <img class="logo" src="<?= e($logo) ?>" alt="">
+        <?php endif ?>
+        <div class="datos">
+            <div class="dias"><strong><?= str_pad((int) $reserva->nroDias, 2, '0', STR_PAD_LEFT) ?> días</strong> inolvidables</div>
+            <div class="rango">
+                <div><strong>Desde</strong> <?= e($fechaEnTexto($reserva->fecha_inicio)) ?></div>
+                <div><strong>Hasta</strong> <?= e($fechaEnTexto($reserva->fecha_fin)) ?></div>
+            </div>
         </div>
     </div>
 
-    <div class="pagina" style="background-image: url('<?= url('/storage/app/media/bg-equipo-h.jpg') ?>')">
-    </div>
-
-    <div class="pagina" style="background-image: url('<?= url('/storage/app/media/bg-documentos-h.jpg') ?>')">
-    </div>
-
-    <div class="pagina" style="background-image: url('<?= url('/storage/app/media/bg-ropa-h.jpg') ?>')">
-    </div>
-
-    <div class="pagina" style="background-image: url('<?= url('/storage/app/media/bg-energia-h.jpg') ?>')">
-    </div>
-
-    <div class="pagina" style="background-image: url('<?= url('/storage/app/media/bg-dinero-h.jpg') ?>')">
-    </div>
-
-    <div class="pagina" style="background-image: url('<?= url('/storage/app/media/bg-conectividad-h.jpg') ?>')">
-    </div>
-
-    <div class="pagina" style="background-image: url('<?= url('/storage/app/media/bg-holafly-h.jpg') ?>')">
-    </div>
-
-    <div class="pagina" style="background-image: url('<?= url('/storage/app/media/bg-actitud-h.jpg') ?>')">
-    </div>
-
-    <?php 
-        $mostrado = [];
-        $meses = [1 => 'Enero', 2 => 'Febrero', 3 => 'Marzo', 4 => 'Abril', 5 => 'Mayo', 6 => 'Junio', 7 => 'Julio', 8 => 'Agosto', 9 => 'Setiembre', 10 => 'Octubre', 11 => 'Noviembre', 12 => 'Diciembre'];
-        $diasEspanol = ['Monday' => 'Lunes','Tuesday' => 'Martes','Wednesday' => 'Miércoles','Thursday' => 'Jueves','Friday' => 'Viernes','Saturday' => 'Sábado','Sunday' => 'Domingo'];
-    ?>
-    <?php foreach($reserva->brochure as $i => $item): ?>
-        <?php if(isset($item['tour']->page_content['diapos'])): ?>
-        <?php foreach($item['tour']->page_content['diapos'] as $d => $diapo): ?>
-            <?php 
-                $url = $diapo['image'] ?? null;
-                $url = '/storage/app/media'.$url;
-                $url = url($url);
-            ?>
-            <div class="pagina diapo" style="background-image: url('<?= $url ?>')">
-                <?php if(!empty($item['fecha']) && strtotime($item['fecha']) !== false && (str_ends_with($url, "d.jpg") || str_ends_with($url, "i.jpg"))): ?>
-                    <?php $fecha = strtotime($item['fecha']); ?>
-                    <div class="fecha <?= str_ends_with($url, "d.jpg") ? 'd' : '' ?> <?= str_ends_with($url, "i.jpg") ? 'i' : '' ?>">
-                        <span class="dia"> Día <?= str_pad($item['dia'],2,'0', STR_PAD_LEFT) ?></span>
-                        <span class="completo"><?= $diasEspanol[date('l', $fecha)] ?> <?= date('d', $fecha) ?> de <?= $meses[(int) date('n', $fecha)] ?></span>
-                    </div>
-                <?php endif ?>
-
-            </div>
-        <?php endforeach ?>
-        <?php else: ?>        
-            <div class="pagina">
-                Dia <?= $item['dia'] ?>: <?= $item['tour']['nombre'] ?> <br>
-            </div>
-        <?php endif ?>
-        
-        <?php if(isset($item['hotel']) && !in_array($item['hotel']->id, $mostrado)): ?>
-            <?php if(isset($item['hotel']->content['briefing'])): ?>
-            <?php foreach($item['hotel']->content['briefing'] as $d => $diapo): ?>
-                <?php
-                    $url = $diapo['image'] ?? null;
-                    $url = '/storage/app/media'.$url;
-                    $url = url($url);
-                ?>
-                <div class="pagina hotel" style="background-image: url('<?= $url ?>')">
-                </div>            
-            <?php endforeach ?>
-            <?php else: ?>
-                <div class="pagina hotel">
-                    Hotel <?= $item['hotel']['nombre'] ?> <br>
-                </div>
-            <?php endif ?>
-            <?php $mostrado[] = $item['hotel']->id ?>
-        <?php endif ?>
+    <?php foreach (['bg-quienes-somos.jpg', 'bg-documentos.jpg', 'bg-ropa.jpg', 'bg-enchufe.jpg', 'bg-dolares.jpg', 'bg-conectividad.jpg', 'bg-holafly.jpg', 'bg-actitud-positiva.jpg'] as $fondo): ?>
+        <div class="pagina" style="background-image: url('<?= url('/storage/app/media/briefings/'.$fondo) ?>')"></div>
     <?php endforeach ?>
-    
-    <div class="pagina" style="background-image: url('<?= url('/storage/app/media/bg-fin-h.jpg') ?>')">
-    </div>
+
+    <?php
+        $ubicacionesHotelMostradas = [];
+        foreach ($reserva->brochure as $item):
+            $fecha = $item['fecha'] ?? null;
+            $fechaClave = $fechaNormalizada($fecha);
+            $tour = $item['tour'] ?? null;
+            $eventosDia = ['vuelo' => [], 'tren' => [], 'entrada' => []];
+
+            if ($fechaClave) {
+                foreach ($reserva->vuelos ?? [] as $vuelo) {
+                    if ($fechaNormalizada($vuelo['fecha'] ?? null) === $fechaClave)
+                        $eventosDia['vuelo'][] = $vuelo;
+                }
+                foreach ($reserva->vuelos2 as $vuelo) {
+                    if ($fechaNormalizada($vuelo['salida'] ?? null) === $fechaClave)
+                        $eventosDia['vuelo'][] = $vuelo;
+                }
+                foreach ($reserva->trenes as $tren) {
+                    if ($fechaNormalizada($tren['fecha'] ?? null) === $fechaClave)
+                        $eventosDia['tren'][] = $tren;
+                }
+                foreach ($reserva->entradas as $entrada) {
+                    if ($fechaNormalizada($entrada['fecha'] ?? null) === $fechaClave)
+                        $eventosDia['entrada'][] = $entrada;
+                }
+            }
+
+            $diapos = $item['diapos'] ?? [];
+    ?>
+        <?php if (count($diapos)): ?>
+            <?php foreach ($diapos as $diapo): ?>
+                <?php
+                    $imagen = $diapo['image'] ?? null;
+                    $url = $imagen ? url('/storage/app/media'.$imagen) : '';
+                    $esAdicional = !empty($diapo['_es_adicional']);
+                ?>
+                <div class="pagina diapo" style="<?= $url ? "background-image: url('".e($url)."')" : '' ?>">
+                    <?php if (!$esAdicional): ?>
+                        <div class="encabezado">
+                            <div class="fecha">
+                                <span class="dia">Día <?= str_pad((int) ($item['dia'] ?? 0), 2, '0', STR_PAD_LEFT) ?></span>
+                                <?php if ($fechaClave): ?>
+                                    <?php $timestamp = strtotime(str_replace('/', '-', $fechaClave)); ?>
+                                    <span class="completo"><?= e($diasEspanol[date('l', $timestamp)].' '.date('d', $timestamp).' '.$meses[(int) date('n', $timestamp)]) ?></span>
+                                <?php endif ?>
+                            </div>
+                        </div>
+                    <?php endif ?>
+                    <?php foreach (($diapo['eventos'] ?? []) as $evento): ?>
+                        <?php
+                            $tipo = $evento['tipo'] ?? '';
+                            $indice = max(0, (int) ($evento['indice'] ?? 1) - 1);
+                            $tipoTransporte = in_array($tipo, ['recojo', 'llegada'], true)
+                                ? ($evento['transporte'] ?? '')
+                                : $tipo;
+                            $datosEvento = $eventosDia[$tipoTransporte][$indice] ?? null;
+                            $x = min(100, max(0, (float) ($evento['x'] ?? 50)));
+                            $y = min(100, max(0, (float) ($evento['y'] ?? 35)));
+                            if (!$datosEvento)
+                                continue;
+                        ?>
+                        <?php if ($tipo === 'entrada'): ?>
+                            <?php
+                                $horaEntrada = trim((string) ($datosEvento['hora'] ?? ''));
+                                $horaEntradaTexto = 'Hora pendiente';
+                                if ($horaEntrada !== '') {
+                                    if (preg_match('/^(\d{1,2}):(\d{2})$/', $horaEntrada, $coincidencias)) {
+                                        $hora = (int) $coincidencias[1];
+                                        $minutos = $coincidencias[2];
+                                        $periodo = $hora >= 12 ? 'pm' : 'am';
+                                        $hora = $hora % 12 ?: 12;
+                                        $horaEntradaTexto = $hora.':'.$minutos.$periodo;
+                                    } else {
+                                        $timestampEntrada = strtotime($horaEntrada);
+                                        $horaEntradaTexto = $timestampEntrada === false
+                                            ? $horaEntrada
+                                            : date('g:i', $timestampEntrada).date('a', $timestampEntrada);
+                                    }
+                                }
+                            ?>
+                            <div class="evento evento-entrada" style="left: <?= $x ?>%; top: <?= $y ?>%">
+                                <?= e($horaEntradaTexto) ?>
+                            </div>
+                        <?php elseif ($tipo === 'recojo' || $tipo === 'llegada'): ?>
+                            <?php
+                                $campoHora = $tipo === 'recojo' ? 'salida' : 'llegada';
+                                $horaBase = $horaEnMinutos($datosEvento[$campoHora] ?? null);
+                                $diferencia = max(0, (int) ($evento['horas'] ?? 0)) * 60
+                                    + min(59, max(0, (int) ($evento['minutos'] ?? 0)));
+                                $horaCalculada = $horaBase === null
+                                    ? null
+                                    : $horaEnFormato12Horas($horaBase + ($tipo === 'recojo' ? -$diferencia : $diferencia));
+                            ?>
+                            <?php if ($horaCalculada !== null): ?>
+                                <div class="evento evento-hora" style="left: <?= $x ?>%; top: <?= $y ?>%">
+                                    <?= e($horaCalculada) ?>
+                                </div>
+                            <?php endif ?>
+                        <?php elseif ($tipo === 'vuelo'): ?>
+                            <div class="evento vuelo" style="left: <?= $x ?>%; top: <?= $y ?>%">
+                                <img class="icono" src="<?= e(url('/storage/app/media/icons/airplane.png')) ?>" alt="">
+                                <span class="tipo"><?= e($datosEvento['ruta'] ?? '') ?></span>
+                                <span class="detalle">(<?= e(trim(($datosEvento['vuelo'] ?? ''))) ?>)</span>
+                                <span class="hora"><?= e($horaEnTexto($datosEvento['salida'] ?? null).' - '.$horaEnTexto($datosEvento['llegada'] ?? null)) ?></span>
+                            </div>
+                        <?php elseif ($tipo === 'tren'): ?>
+                            <?php
+                                $nombreTren = $datosEvento['servicio'] ?? 'Tren';
+                                if (is_object($nombreTren))
+                                    $nombreTren = $nombreTren->nombre ?? 'Tren';
+                                $nombreTren = trim((string) $nombreTren);
+                                $detalleTren = 'Tren';
+                                if (stripos($nombreTren, 'Vistadome Observatory') !== false) {
+                                    $nombreTren = 'Tren Vistadome';
+                                    $detalleTren = '(Observatorio)';
+                                } elseif (stripos($nombreTren, 'Expedition') !== false) {
+                                    $nombreTren = 'Tren Expedition';
+                                    $detalleTren = '(Panorámico)';
+                                } elseif (stripos($nombreTren, 'Vistadome') !== false) {
+                                    $nombreTren = 'Tren Vistadome';
+                                    $detalleTren = '(Panorámico)';
+                                }
+                            ?>
+                            <div class="evento vuelo" style="left: <?= $x ?>%; top: <?= $y ?>%">
+                                <img class="icono" src="<?= e(url('/storage/app/media/icons/train.png')) ?>" alt="">
+                                <span class="tipo"><?= e($nombreTren) ?></span>
+                                <span class="detalle"><?= e($detalleTren) ?></span>
+                                <span class="hora"><?= e($horaEnTexto($datosEvento['salida'] ?? null).' - '.$horaEnTexto($datosEvento['llegada'] ?? null)) ?></span>
+                            </div>
+                        <?php endif ?>
+                    <?php endforeach ?>
+                </div>
+            <?php endforeach ?>
+        <?php else: ?>
+            <div class="pagina sin-diapo">
+                Día <?= e($item['dia'] ?? '') ?>: <?= e($tour?->nombre ?? ($item['nombre'] ?? '')) ?>
+            </div>
+        <?php endif ?>
+
+        <?php
+            $hotel = $item['hotel'] ?? null;
+            if ($hotel) {
+                $ubicacion = trim((string) ($item['hotel_lugar'] ?? ''));
+                $claveHotel = $ubicacion !== '' ? mb_strtolower($ubicacion) : 'hotel-'.($hotel->id ?? '');
+                if (!isset($ubicacionesHotelMostradas[$claveHotel])):
+                    $ubicacionesHotelMostradas[$claveHotel] = true;
+                    $hotelDiapos = $hotel->content['briefing'] ?? [];
+        ?>
+                    <?php if (count($hotelDiapos)): ?>
+                        <?php foreach ($hotelDiapos as $diapoHotel): ?>
+                            <?php
+                                $imagenHotel = $diapoHotel['image'] ?? null;
+                                $urlHotel = $imagenHotel ? url('/storage/app/media'.$imagenHotel) : '';
+                            ?>
+                            <div class="pagina hotel" style="<?= $urlHotel ? "background-image: url('".e($urlHotel)."')" : '' ?>">
+                                <?php if (!$urlHotel): ?>
+                                    <div class="nombre"><?= e(($item['hotel_nombre'] ?? 'Hotel').($ubicacion !== '' ? ' - '.$ubicacion : '')) ?></div>
+                                <?php endif ?>
+                            </div>
+                        <?php endforeach ?>
+                    <?php else: ?>
+                        <div class="pagina hotel">
+                            <div class="nombre"><?= e(($item['hotel_nombre'] ?? 'Hotel').($ubicacion !== '' ? ' - '.$ubicacion : '')) ?></div>
+                        </div>
+                    <?php endif ?>
+        <?php
+                endif;
+            }
+        ?>
+    <?php endforeach ?>
+
+    <div class="pagina" style="background-image: url('<?= url('/storage/app/media/briefings/bg-fin.jpg') ?>')"></div>
 </body>
 </html>

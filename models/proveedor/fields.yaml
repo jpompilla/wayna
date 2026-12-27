@@ -284,6 +284,13 @@ tabs:
                         mode: image
                         imageWidth: 400 
                         imageHeight: 400
+                    logo2:                    
+                        label: Logo Briefing (PPTs)
+                        type: mediafinder
+                        span: right
+                        mode: image
+                        imageWidth: 400 
+                        imageHeight: 400
                     briefing:                    
                         label: Briefing (PPTs)
                         type: repeater
