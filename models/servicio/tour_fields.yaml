@@ -314,29 +314,71 @@ tabs:
                                         type: repeater
                                         span: right
                                         prompt: Agregar evento
+                                        style: collapsed
                                         form:
                                             fields:
                                                 tipo:
                                                     label: Tipo de evento
                                                     type: dropdown
+                                                    span: auto
                                                     options:
                                                         vuelo: Vuelo
                                                         tren: Tren
                                                         entrada: Entrada
+                                                        recojo: Recojo
+                                                        llegada: Llegada
                                                 indice:
                                                     label: Número de evento de este tipo en el día
+                                                    span: auto
                                                     type: number
                                                     default: 1
                                                     min: 1
                                                 x:
-                                                    label: Posición horizontal (%) - centro
+                                                    label: Posición horizontal X (%) - centro
+                                                    span: auto
                                                     type: number
                                                     default: 50
                                                     min: 0
                                                     max: 100
                                                 y:
-                                                    label: Posición vertical (%) - centro
+                                                    label: Posición vertical Y (%) - centro
+                                                    span: auto
                                                     type: number
-                                                    default: 35
+                                                    default: 22.9
                                                     min: 0
                                                     max: 100
+                                                transporte:
+                                                    label: Transporte asociado (Recojo/Llegada)
+                                                    span: storm
+                                                    cssClass: col-xs-4
+                                                    type: dropdown
+                                                    options:
+                                                        vuelo: Vuelo
+                                                        tren: Tren
+                                                    trigger:
+                                                        action: show
+                                                        field: tipo
+                                                        condition: value[recojo][llegada]
+                                                horas:
+                                                    label: Horas de diferencia (Recojo/Llegada)
+                                                    span: storm
+                                                    cssClass: col-xs-4
+                                                    type: number
+                                                    default: 0
+                                                    min: 0
+                                                    trigger:
+                                                        action: show
+                                                        field: tipo
+                                                        condition: value[recojo][llegada]
+                                                minutos:
+                                                    label: Minutos de diferencia (Recojo/Llegada)
+                                                    span: storm
+                                                    cssClass: col-xs-4
+                                                    type: number
+                                                    default: 0
+                                                    min: 0
+                                                    max: 59
+                                                    trigger:
+                                                        action: show
+                                                        field: tipo
+                                                        condition: value[recojo][llegada]

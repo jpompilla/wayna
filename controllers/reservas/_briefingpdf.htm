@@ -155,6 +155,13 @@
             font-size: 16px;
             font-weight: 900;
         }
+        .diapo .evento-hora {
+            min-width: 0;
+            padding: 3px 8px;
+            background: #242323;
+            font-size: 16px;
+            font-weight: 900;
+        }
         .sin-diapo {
             padding: 8%;
             color: #262323;
@@ -192,6 +199,23 @@
                 return $hora;
             $timestamp = strtotime($hora);
             return $timestamp === false ? $hora : date('H:i', $timestamp);
+        };
+        $horaEnMinutos = function ($hora) {
+            if (empty($hora))
+                return null;
+            $hora = trim((string) $hora);
+            if (preg_match('/^(\d{1,2}):(\d{2})(?::\d{2})?$/', $hora, $coincidencias)) {
+                $horas = (int) $coincidencias[1];
+                $minutos = (int) $coincidencias[2];
+                return $horas < 24 && $minutos < 60 ? $horas * 60 + $minutos : null;
+            }
+            $timestamp = strtotime($hora);
+            return $timestamp === false ? null : (int) date('G', $timestamp) * 60 + (int) date('i', $timestamp);
+        };
+        $horaEnFormato12Horas = function ($minutos) {
+            $minutos = (($minutos % 1440) + 1440) % 1440;
+            $horas = (int) floor($minutos / 60);
+            return ($horas % 12 ?: 12).':'.str_pad((string) ($minutos % 60), 2, '0', STR_PAD_LEFT).($horas >= 12 ? 'pm' : 'am');
         };
         $fechaEnTexto = function ($fecha) use ($fechaNormalizada, $meses, $diasEspanol) {
             $fecha = $fechaNormalizada($fecha);
@@ -269,7 +293,10 @@
                         <?php
                             $tipo = $evento['tipo'] ?? '';
                             $indice = max(0, (int) ($evento['indice'] ?? 1) - 1);
-                            $datosEvento = $eventosDia[$tipo][$indice] ?? null;
+                            $tipoTransporte = in_array($tipo, ['recojo', 'llegada'], true)
+                                ? ($evento['transporte'] ?? '')
+                                : $tipo;
+                            $datosEvento = $eventosDia[$tipoTransporte][$indice] ?? null;
                             $x = min(100, max(0, (float) ($evento['x'] ?? 50)));
                             $y = min(100, max(0, (float) ($evento['y'] ?? 35)));
                             if (!$datosEvento)
@@ -297,6 +324,21 @@
                             <div class="evento evento-entrada" style="left: <?= $x ?>%; top: <?= $y ?>%">
                                 <?= e($horaEntradaTexto) ?>
                             </div>
+                        <?php elseif ($tipo === 'recojo' || $tipo === 'llegada'): ?>
+                            <?php
+                                $campoHora = $tipo === 'recojo' ? 'salida' : 'llegada';
+                                $horaBase = $horaEnMinutos($datosEvento[$campoHora] ?? null);
+                                $diferencia = max(0, (int) ($evento['horas'] ?? 0)) * 60
+                                    + min(59, max(0, (int) ($evento['minutos'] ?? 0)));
+                                $horaCalculada = $horaBase === null
+                                    ? null
+                                    : $horaEnFormato12Horas($horaBase + ($tipo === 'recojo' ? -$diferencia : $diferencia));
+                            ?>
+                            <?php if ($horaCalculada !== null): ?>
+                                <div class="evento evento-hora" style="left: <?= $x ?>%; top: <?= $y ?>%">
+                                    <?= e($horaCalculada) ?>
+                                </div>
+                            <?php endif ?>
                         <?php elseif ($tipo === 'vuelo'): ?>
                             <div class="evento vuelo" style="left: <?= $x ?>%; top: <?= $y ?>%">
                                 <img class="icono" src="<?= e(url('/storage/app/media/icons/airplane.png')) ?>" alt="">
