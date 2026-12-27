@@ -158,6 +158,29 @@ class Reserva extends Model
     }
     public function getBrochureAttribute(){
         $rpta = [];
+        $adicionalesPorFecha = [];
+        $normalizarFecha = function ($fecha) {
+            if (empty($fecha))
+                return null;
+
+            if (preg_match('/^(\d{2})\/(\d{2})\/(\d{4})$/', (string) $fecha, $partes))
+                return $partes[3].'-'.$partes[2].'-'.$partes[1];
+
+            $timestamp = strtotime($fecha);
+            return $timestamp === false ? null : date('Y-m-d', $timestamp);
+        };
+
+        foreach($this->items as $item){
+            if(($item['_group'] ?? null) !== 'adicional' || empty($item['actividad']))
+                continue;
+
+            $actividad = Servicio::find($item['actividad']);
+            $fecha = $normalizarFecha($item['fecha'] ?? null);
+            if(!$actividad || !$fecha || !in_array($actividad->tipo, ['Bono', 'Otro'], true))
+                continue;
+
+            $adicionalesPorFecha[$fecha][] = $actividad;
+        }
 
         foreach($this->items as $i => $item){
             if($item['_group'] == 'paquete'){
@@ -167,6 +190,21 @@ class Reserva extends Model
                 $rpta[$i]['fecha'] = $item['fecha'];
                 
                 $rpta[$i]['tour'] = Servicio::find($item['tour']);
+                $fecha = $normalizarFecha($item['fecha'] ?? null);
+                $rpta[$i]['adicionales'] = $fecha ? ($adicionalesPorFecha[$fecha] ?? []) : [];
+                $diapos = $rpta[$i]['tour']?->page_content['diapos'] ?? [];
+                $rpta[$i]['diapos'] = is_array($diapos) ? $diapos : [];
+                foreach($rpta[$i]['adicionales'] as $actividad){
+                    $diaposAdicionales = $actividad->page_content['diapos'] ?? [];
+                    if(is_array($diaposAdicionales))
+                        foreach($diaposAdicionales as $diapoAdicional){
+                            if(!is_array($diapoAdicional))
+                                continue;
+
+                            $diapoAdicional['_es_adicional'] = true;
+                            $rpta[$i]['diapos'][] = $diapoAdicional;
+                        }
+                }
                 
                 if(isset($item['hotel']) && !empty($item['hotel'])){
                     $itemHotel = Servicio::find($item['hotel']);

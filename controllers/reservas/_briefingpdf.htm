@@ -106,7 +106,7 @@
             font-size: 20px;
             line-height: 1.1;
         }
-        
+
         .diapo .evento {
             position: absolute;
             
@@ -243,7 +243,7 @@
     <?php foreach (['bg-quienes-somos.jpg', 'bg-documentos.jpg', 'bg-ropa.jpg', 'bg-enchufe.jpg', 'bg-dolares.jpg', 'bg-conectividad.jpg', 'bg-holafly.jpg', 'bg-actitud-positiva.jpg'] as $fondo): ?>
         <div class="pagina" style="background-image: url('<?= url('/storage/app/media/briefings/'.$fondo) ?>')"></div>
     <?php endforeach ?>
-    <!--?= dd($reserva->trenes) ?-->
+
     <?php
         $ubicacionesHotelMostradas = [];
         foreach ($reserva->brochure as $item):
@@ -271,24 +271,27 @@
                 }
             }
 
-            $diapos = $tour?->page_content['diapos'] ?? [];
+            $diapos = $item['diapos'] ?? [];
     ?>
         <?php if (count($diapos)): ?>
             <?php foreach ($diapos as $diapo): ?>
                 <?php
                     $imagen = $diapo['image'] ?? null;
                     $url = $imagen ? url('/storage/app/media'.$imagen) : '';
+                    $esAdicional = !empty($diapo['_es_adicional']);
                 ?>
                 <div class="pagina diapo" style="<?= $url ? "background-image: url('".e($url)."')" : '' ?>">
-                    <div class="encabezado">
-                        <div class="fecha">
-                            <span class="dia">Día <?= str_pad((int) ($item['dia'] ?? 0), 2, '0', STR_PAD_LEFT) ?></span>
-                            <?php if ($fechaClave): ?>
-                                <?php $timestamp = strtotime(str_replace('/', '-', $fechaClave)); ?>
-                                <span class="completo"><?= e($diasEspanol[date('l', $timestamp)].' '.date('d', $timestamp).' '.$meses[(int) date('n', $timestamp)]) ?></span>
-                            <?php endif ?>
+                    <?php if (!$esAdicional): ?>
+                        <div class="encabezado">
+                            <div class="fecha">
+                                <span class="dia">Día <?= str_pad((int) ($item['dia'] ?? 0), 2, '0', STR_PAD_LEFT) ?></span>
+                                <?php if ($fechaClave): ?>
+                                    <?php $timestamp = strtotime(str_replace('/', '-', $fechaClave)); ?>
+                                    <span class="completo"><?= e($diasEspanol[date('l', $timestamp)].' '.date('d', $timestamp).' '.$meses[(int) date('n', $timestamp)]) ?></span>
+                                <?php endif ?>
+                            </div>
                         </div>
-                    </div>
+                    <?php endif ?>
                     <?php foreach (($diapo['eventos'] ?? []) as $evento): ?>
                         <?php
                             $tipo = $evento['tipo'] ?? '';
