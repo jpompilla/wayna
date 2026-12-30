@@ -158,6 +158,36 @@ class Reserva extends Model
     }
     public function getBrochureAttribute(){
         $rpta = [];
+
+        foreach($this->items as $i => $item){
+            if($item['_group'] == 'paquete'){
+                $rpta[$i]['_group'] = $item['_group'];
+                $rpta[$i]['nombre'] = $item['nombre'];
+                $rpta[$i]['dia'] = $item['dia'];
+                $rpta[$i]['fecha'] = $item['fecha'];
+
+                $rpta[$i]['tour'] = Servicio::find($item['tour']);
+
+                if(isset($item['hotel']) && !empty($item['hotel'])){
+                    $itemHotel = Servicio::find($item['hotel']);
+                    $servicio = Servicio::find($itemHotel?->items[0]['servicio']);
+                    $rpta[$i]['hotel_nombre'] = $itemHotel['nombre'];
+                    $patron = '/(?:(\d+).*?)?\(([^)]+)\)/';
+                    preg_match($patron, $itemHotel['nombre'], $m);
+                    $rpta[$i]['hotel_estrellas'] = (empty($m[1]) ? 0 : (int)$m[1]);
+                    $rpta[$i]['hotel_lugar'] = $m[2] ?? '';
+                    $rpta[$i]['hotel'] = $servicio?->negocio;
+                }
+                else
+                    $rpta[$i]['hotel'] = null;
+            }
+        }
+
+        return $rpta;
+    }
+
+    public function getBriefingAttribute(){
+        $rpta = [];
         $adicionalesPorFecha = [];
         $normalizarFecha = function ($fecha) {
             if (empty($fecha))
