@@ -246,7 +246,7 @@
 
     <?php
         $ubicacionesHotelMostradas = [];
-        foreach ($reserva->brochure as $item):
+        foreach ($reserva->briefing as $item):
             $fecha = $item['fecha'] ?? null;
             $fechaClave = $fechaNormalizada($fecha);
             $tour = $item['tour'] ?? null;
